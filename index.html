@@ -81,24 +81,68 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 const app=document.getElementById('app'),L='ABCDEFGHIJKLMNOP',KEY='ubt:session';
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const SUBJ=[
-{id:'kh',name:'Қазақстан тарихы',ic:svg('<path d="M3 20h18M5 20V10M9.7 20V10M14.3 20V10M19 20V10M3 10l9-6 9 6"/>')},
-{id:'dh',name:'Дүниежүзі тарихы',ic:svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')},
-{id:'ms',name:'Математикалық сауаттылық',ic:svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>')},
-{id:'m',name:'Математика',ic:svg('<path d="M18 5H6l6 7-6 7h12"/>')},
-{id:'inf',name:'Информатика',ic:svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 9l-2 2 2 2M16 9l2 2-2 2"/>')},
-{id:'en',name:'Ағылшын тілі',ic:svg('<path d="M4 5h16v11H9l-5 4z"/><path d="M9 12l3-5 3 5M10 10.8h4"/>')}
+{id:'excel',name:'MS Excel-дегі нейрондық желіні жобалау',ic:svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M8 4v16M16 4v16"/>')},
+{id:'ai',name:'Жасанды интеллект',ic:svg('<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM12 2v3M12 19v3M2 12h3M19 12h3"/>')},
+{id:'ml',name:'Машиналық оқыту',ic:svg('<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 12h3l3-4M12 12l3 4"/>')},
+{id:'nn',name:'Нейрондық желілер',ic:svg('<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 4M7 17l3-4M14 12l3-5M14 12l3 5"/>')}
 ];
-const SAMPLE=[
-{question:'Қазақстан Республикасы тәуелсіздігін қай жылы жариялады?',options:['1986','1991','1993','2000'],correct:[1]},
-{question:'Төмендегілердің қайсысы жай сан? (Бірнеше жауап таңдаңыз)',options:['2','4','7','9'],correct:[0,2]},
-{question:'Қазақстанның астанасы қай қала?',options:['Алматы','Астана','Шымкент','Қарағанды'],correct:[1]}
-];
+const TOPIC_TESTS=[
+{sid:'excel',title:'MS Excel-дегі нейрондық желіні жобалау',qs:[
+{question:'MS Excel-де нейрондық желіге деректерді қабылдауға дайындаудың негізгі мақсаты?',options:['Формат пен масштабты бірқалыпты ету','Кестені бояу','Компьютерді өшіру','Файл атауын өзгерту'],correct:[0]},
+{question:'Кіріс деректерді ортақ шкалаға келтіру неге қажет?',options:['Жылдам және тұрақты оқытуға','Тек кесте көрінісін өзгертуге','Бағандарды өшіруге','Формула атын ұзартуға'],correct:[0]},
+{question:'Нейрон желісінің кіріс қабатының қызметі?',options:['Кіріс белгілерін желіге беру','Тек қорытынды сақтау','Қате деректі өшіру','Файлды ашу'],correct:[0]},
+{question:'Жасырын қабат негізгі желі құрылымында қайда орналасады?',options:['Кіріс пен шығу қабатының арасында','Тек соңғы бағанда','Тек тақырып жолында','Тек диаграммада'],correct:[0]},
+{question:'Excel-де нейрон желісінің салмақтары мен bias мәндерін нақтылау қалай аталады?',options:['Параметрлерді оңтайландыру','Кестені пішімдеу','Мәтінді аудару','Файлды мұрағаттау'],correct:[0]},
+{question:'Sigmoid активтендіру функциясы әдетте қандай диапазон береді?',options:['0 мен 1 аралығы','Кездейсоқ әріп','Тек теріс бүтін сан','1000-нан үлкен сан'],correct:[0]},
+{question:'Кері тарату әдісі не үшін қолданылады?',options:['Қате бойынша параметрлерді өзгерту','Деректі көшіру','Excel бағдарламасын ашу','Тек график құру'],correct:[0]},
+{question:'Желінің қатесін азайтудың тиімді тәсілі?',options:['Оқыту қадамдарын қайталау','Барлық ұяшықты өшіру','Қадам санын азайту','Желіні тоқтату'],correct:[0]},
+{question:'Excel-дағы Solver сайманы не үшін қажет?',options:['Желі параметрлерін оңтайландыру','Мәтінді аудару','Пошта жіберу','Қаріпті жүктеу'],correct:[0]},
+{question:'Желі сапасын тексеру үшін деректерді қалай бөлу ұсынылады?',options:['Оқу және сынақ деректеріне','Тек бір ұяшыққа','Тек суретке','Тек бір жолға'],correct:[0]}]},
+{sid:'ai',title:'Жасанды интеллект',qs:[
+{question:'Жасанды интеллект жүйелерінің негізгі мақсаты?',options:['Ақылға ұқсас тапсырмаларды шешу','Тек сурет салу','Тек ойын басқару','Компьютерді өшіру'],correct:[0]},
+{question:'ЖИ-ге тән негізгі қабілеттердің бірі?',options:['Оқу, пайымдау және шешім қабылдау','Тек пернетақта басу','Тек қағаз басу','Тек экран ашу'],correct:[0]},
+{question:'Табиғи тілді өңдеу мысалы?',options:['Мәтінді аудару және талдау','Процессор жылдамдығын арттыру','Монитор жарықтығын өзгерту','Кабель жалғау'],correct:[0]},
+{question:'ЖИ ішіндегі машиналық оқыту не істейді?',options:['Деректерден заңдылықты үйренеді','Тек файлды көшіреді','Тек мәтінді бояйды','Тек құрылғыны өшіреді'],correct:[0]},
+{question:'Жалпы мақсаттағы ЖИ туралы қай тұжырым дұрыс?',options:['Әлі адам деңгейіндегі әмбебап ЖИ жоқ','Барлық ЖИ адамнан ақылды','ЖИ тек калькулятор','ЖИ тек ғарыш үшін'],correct:[0]},
+{question:'ЖИ этикасындағы bias дегеніміз?',options:['Деректер немесе шешімдердегі қиғаштық','Компьютер жылдамдығы','Желі жылдамдығы','Қате пішім'],correct:[0]},
+{question:'Автономды көлік ЖИ-ны қайда пайдаланады?',options:['Көрінген ортаны талдау және шешім қабылдау','Тек бояу','Тек дыбыс жазу','Тек қағаз басу'],correct:[0]},
+{question:'Модельді жаңадан оқыту нені білдіреді?',options:['Жаңа деректермен параметрлерді жаңарту','Тек жауапты көшіру','Экранды қайта жүктеу','Деректі өшіру'],correct:[0]},
+{question:'ЖИ жүйесіндегі түсіндірілушілік нені талап етеді?',options:['Шешімнің себебін түсіндіру','Тек дизайнды жақсарту','Барлық деректі өшіру','Желіні бөлу'],correct:[0]},
+{question:'ЖИ қолданудағы қауіпсіздік қағидасы?',options:['Нәтижені тексеріп, адам жауапкершілігін сақтау','Барлық шешімді ЖИ-ға беру','Құпия сөзді жариялау','Тексеріссіз пайдалану'],correct:[0]}]},
+{sid:'ml',title:'Машиналық оқыту',qs:[
+{question:'Машиналық оқыту моделі неден заңдылық үйренеді?',options:['Деректерден','Тек экран түсінен','Тек процессордан','Тек желі кабелінен'],correct:[0]},
+{question:'Оқыту жиынының негізгі міндеті?',options:['Модель параметрлерін үйрету','Модельді тексеру','Файлды мұрағаттау','Бағандарды бояу'],correct:[0]},
+{question:'Бақылаумен оқытудың ерекшелігі?',options:['Деректерге дұрыс жауап белгісі бар','Жауап белгісі жоқ','Тек сурет бар','Тек кесте жоқ'],correct:[0]},
+{question:'Бақылаусыз оқытудың мысалы?',options:['Кластерлеу','Классификация','Регрессия','Сынақ'],correct:[0]},
+{question:'Сынақ деректері не үшін?',options:['Модель сапасын жаңа деректермен тексеру','Модельді өшіру','Оқу дерегін көшіру','Қаріп өзгерту'],correct:[0]},
+{question:'Overfitting қай кезде кездеседі?',options:['Оқыту дерегінде жақсы, жаңасында нашар','Барлық деректе нашар','Жаңа деректе әрқашан жақсы','Тек кластерде'],correct:[0]},
+{question:'Классификация есебінің мысалы?',options:['Хаттың спам екенін анықтау','Бағаны болжау','Температураны есептеу','Кестені рәсімдеу'],correct:[0]},
+{question:'Регрессия қандай мән болжайды?',options:['Үздіксіз сандық мән','Тек екі атау','Тек сурет','Тек файл'],correct:[0]},
+{question:'Нормализация нені жеңілдетеді?',options:['Әртүрлі масштабтағы сипаттамаларды салыстыру','Файл өлшемін арттыру','Қатені жасау','Кодты өшіру'],correct:[0]},
+{question:'Accuracy метрикасы нені көрсетеді?',options:['Дұрыс болжамдар үлесін','Оқыту уақытын','Файл көлемін','Процессор санын'],correct:[0]}]},
+{sid:'nn',title:'Нейрондық желілер',qs:[
+{question:'Нейрондық желі қандай құрылымға негізделеді?',options:['Байланысқан нейрон қабаттарына','Бір ғана мәтінге','Тек кестеге','Тек суретке'],correct:[0]},
+{question:'Нейрондағы кіріс мәндерін қосатын компонент?',options:['Салмақтық қосынды','Декодер','Монитор','Браузер'],correct:[0]},
+{question:'Активтендіру функциясы не береді?',options:['Нейронға сызықтық емес қасиет','Файлды өшіру','Экранды бояу','Кабель жылдамдығын'],correct:[0]},
+{question:'ReLU теріс мәнді неге айналдырады?',options:['0-ге','1-ге','-1-ге','100-ге'],correct:[0]},
+{question:'Жасырын қабаттың міндеті?',options:['Кірістегі белгілерді аралық сипаттамаларға бөлу','Тек жауап шығару','Тек дерек сақтау','Тек сурет басу'],correct:[0]},
+{question:'Кері тарату қате бойынша нені есептейді?',options:['Параметрлердің өзгеру бағытын','Тек CSV бағанын','Процессор температурасын','Интернет жылдамдығын'],correct:[0]},
+{question:'Желіні оқыту процесінде не минимизацияланады?',options:['Loss қатесі','Файл саны','Экран түсі','Қаріп түрі'],correct:[0]},
+{question:'Dropout әдісі не үшін?',options:['Артық үйренуді азайту','Мәтінді аудару','Сурет форматын өзгерту','Файл атын жасыру'],correct:[0]},
+{question:'Көп қабатты желінің артықшылығы?',options:['Күрделі белгілерді үйрену','Тек қарапайым есептеу','Дерек ұсынуды өшіру','Экранды бояу'],correct:[0]},
+{question:'Loss функциясы нені өлшейді?',options:['Болжам мен нақты мән арасындағы қатені','Тек ұяшық өлшемін','Процессор санын','Мәтін ұзындығын'],correct:[0]}]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const same=(a,b)=>a.length===b.length&&[...a].sort().every((x,i)=>x===b[i]);
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S=lget('ubt:session')||{view:'home'},TESTS=lget('ubt:tests')||[],DB=null,UID=null,ready=false,loaded=false,warned=false,armed=null,tmr;
+TOPIC_TESTS.forEach((topic,index)=>{
+  if(!TESTS.some(t=>t.sid===topic.sid&&t.title===topic.title)){
+    TESTS.push({...topic,id:'seed-'+topic.sid,ts:Date.now()+index});
+  }
+});
+lset('ubt:tests',TESTS);
 const sub=()=>SUBJ.find(s=>s.id===S.sid);
 const cur=()=>TESTS.find(t=>t.id===S.tid);
 const QS=()=>cur().qs;
@@ -138,8 +182,8 @@ function parse(t){
 
 function home(){
   app.innerHTML=`<div class="top"><span class="brand">ҰБТ дайындық</span><span class="sync" id="sync"></span></div>
-  <h1>ҰБТ-ға дайындық платформасы</h1>
-  <p class="lead">Пәнді таңдап, өз сұрақтар базаңды JSON түрінде жүктеңіз де, тестті уақытпен тапсырып, қателермен жұмыс жасаңыз.</p>
+  <h1>Информатика бойынша тесттер</h1>
+  <p class="lead">Төрт тақырыптан бірін таңдаңыз. Әр тестте 10 сұрақ бар, соңында нәтиже, пайыз, балл және қателер тізімі шығарылады.</p>
   <div class="grid">${SUBJ.map(s=>`<button class="sc" data-s="${s.id}"><span class="ic">${s.ic}</span><b>${s.name}</b><span class="cn">Тесттер: ${TESTS.filter(t=>t.sid===s.id).length}</span><span class="go">Тестке өту</span></button>`).join('')}</div>`;
 }
 
@@ -148,8 +192,8 @@ const renderList=()=>{const l=$('#list');if(l)l.innerHTML=list()};
 function subject(){
   const d=S.draft&&S.draft.sid===S.sid?S.draft:{t:'',j:''};
   app.innerHTML=`<div class="top"><button class="brand" id="home">‹ Басты бет</button><span class="sync" id="sync"></span></div>
-  <h1>${sub().name} — Тест жүктеу</h1>
-  <p class="lead">Әр тақырыпқа жеке нұсқа қосыңыз: шектеусіз. Қосылған тесттер сақталып тұрады, қайтып кіргенде тізімнен таңдайсыз.</p>
+  <h1>${sub().name}</h1>
+  <p class="lead">Тақырыпқа дайын тестті бастасаңыз болады немесе өзіңіздің сұрақтарыңызды JSON форматында қосуға болады.</p>
   <div class="card" style="margin-bottom:16px"><h3>Сақталған тесттер</h3><div id="list">${list()}</div></div>
   <div class="card"><h3>Жаңа тақырып қосу</h3>
     <input type="text" id="title" placeholder="Тақырыптың аты, мысалы: Ежелгі дүние" maxlength="120" aria-label="Тақырыптың аты" value="${esc(d.t)}">
@@ -172,9 +216,10 @@ function test(){
 
 function result(){
   const Q=QS(),sc=score(),t=Q.length,p=Math.round(sc/t*100),sec=S.time;
+  const wrong=t-sc;
   app.innerHTML=`<div class="top"><span class="brand">${esc(cur().title)}</span></div>
   <h1>Тест нәтижесі</h1>
-  <div class="card"><div class="res"><div class="pct">${p}%</div><p class="stat"><b>${sc} / ${t}</b>жинаған балл</p><p class="stat"><b>${Math.floor(sec/60)} мин ${sec%60} сек</b>жұмсалған уақыт</p></div>
+  <div class="card"><div class="res"><div class="pct">${p}%</div><p class="stat"><b>${sc} / ${t}</b>жинаған балл</p><p class="stat"><b>${sc}</b>дұрыс жауап</p><p class="stat"><b>${wrong}</b>қате жауап</p><p class="stat"><b>${Math.floor(sec/60)} мин ${sec%60} сек</b>жұмсалған уақыт</p></div>
   <div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div></div>
   <div class="row"><button class="btn" id="retry">Қайта тапсыру</button><button class="btn ghost" id="home">Басты бетке оралу</button></div>
   <h2 style="margin-top:36px">Қатемен жұмыс</h2>
@@ -223,7 +268,7 @@ app.addEventListener('click',e=>{
   else if(b.dataset.b)begin(b.dataset.b);
   else if(id==='home'||id==='home2'){S={view:'home'};save();render()}
   else if(id==='sample'){
-    const j=JSON.stringify(SAMPLE,null,2);
+    const j=JSON.stringify(TOPIC_TESTS.find(t=>t.sid===S.sid)?.qs||TOPIC_TESTS[0].qs,null,2);
     $('#json').value=j;if(!$('#title').value)$('#title').value='Үлгі тақырып';
     S.draft={sid:S.sid,t:$('#title').value,j};save();
     try{navigator.clipboard.writeText(j)}catch(x){}
