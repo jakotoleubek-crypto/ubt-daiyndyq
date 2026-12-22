@@ -1,501 +1,421 @@
 <!doctype html>
 <html lang="kk">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ҰБТ-ға дайындық</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--mut:#64748b;--line:#d9e2ee;--blue:#1d4ed8;--on:#fff;--blue-s:#e6eeff;--ok:#15803d;--ok-s:#e6f5ec;--bad:#b91c1c;--bad-s:#fdeaea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#17233b;--ink:#e6ecf5;--mut:#94a3b8;--line:#2a3a57;--blue:#7aa7ff;--on:#0b1220;--blue-s:#1d2f55;--ok:#4ade80;--ok-s:#12301f;--bad:#f87171;--bad-s:#3a1a1f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f172a;--card:#17233b;--ink:#e6ecf5;--mut:#94a3b8;--line:#2a3a57;--blue:#7aa7ff;--on:#0b1220;--blue-s:#1d2f55;--ok:#4ade80;--ok-s:#12301f;--bad:#f87171;--bad-s:#3a1a1f;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-.w{max-width:920px;margin:0 auto;padding:20px 16px 56px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
-.brand{font:700 1rem 'Noto Sans',sans-serif;color:var(--blue);background:none;border:0;padding:0;cursor:pointer}
-.timer{font-variant-numeric:tabular-nums;font-weight:700;background:var(--blue-s);color:var(--blue);padding:6px 12px;border-radius:9px}
-h1{font-size:clamp(1.9rem,5.5vw,2.9rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px}
-h2{font-size:1.25rem;line-height:1.4;margin:0 0 18px}
-.lead{color:var(--mut);max-width:56ch;margin:0 0 32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.sc{display:flex;flex-direction:column;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;color:inherit;font:inherit;cursor:pointer;transition:border-color .15s}
-.sc:hover{border-color:var(--blue)}
-.sc b{font-size:1.08rem}
-.ic{width:48px;height:48px;border-radius:12px;background:var(--blue-s);color:var(--blue);display:grid;place-items:center}
-.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.go{align-self:flex-start;background:var(--blue);color:var(--on);border-radius:9px;padding:8px 14px;font-weight:500;font-size:.9rem}
-.btn{font:500 .95rem 'Noto Sans',sans-serif;background:var(--blue);color:var(--on);border:1px solid var(--blue);border-radius:10px;padding:11px 18px;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--blue)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn.sm{padding:7px 12px;font-size:.85rem}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.row.sp{justify-content:space-between}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-textarea{width:100%;min-height:300px;resize:vertical;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.err{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bad-s);color:var(--bad);font-weight:500}
-.note{margin-top:12px;color:var(--ok);font-weight:500}
-.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.n{min-width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .9rem 'Noto Sans',sans-serif;cursor:pointer}
-.n.done{background:var(--blue-s);color:var(--blue);border-color:var(--blue-s)}
-.n.cur{border:2px solid var(--blue);color:var(--blue)}
-.cnt{margin:0 0 6px;color:var(--mut);font-size:.88rem}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.opt:hover{border-color:var(--blue)}
-.opt.on{border-color:var(--blue);background:var(--blue-s)}
-.opt input{position:absolute;opacity:0;pointer-events:none}
-.opt:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
-.k{flex:none;width:28px;height:28px;border-radius:7px;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--mut)}
-.opt.on .k{background:var(--blue);color:var(--on)}
-.res{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
-.pct{font-size:clamp(3rem,12vw,4.6rem);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--blue)}
-.bar{height:10px;border-radius:6px;background:var(--blue-s);overflow:hidden;margin-top:18px}
-.bar i{display:block;height:100%;background:var(--blue)}
-.stat{margin:0;color:var(--mut)}
-.stat b{display:block;color:var(--ink);font-size:1.5rem}
-.rv{margin-top:14px;border-left:5px solid var(--line)}
-.rv.ok{border-left-color:var(--ok)}
-.rv.bad{border-left-color:var(--bad)}
-.st{font-weight:700;font-size:.88rem}
-.ok .st{color:var(--ok)}.bad .st{color:var(--bad)}
-.ro{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 12px;margin-top:6px;border-radius:9px;border:1px solid var(--line)}
-.ro.c{background:var(--ok-s);border-color:var(--ok)}
-.ro.w{background:var(--bad-s);border-color:var(--bad)}
-.tag{flex:none;font-size:.78rem;font-weight:700}
-.ro.c .tag{color:var(--ok)}.ro.w .tag{color:var(--bad)}
-.hint{color:var(--mut);font-size:.9rem;margin:0 0 12px}
-input[type=text]{width:100%;margin-bottom:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:inherit}
-.mut{color:var(--mut)}.sync{font-size:.8rem;color:var(--mut)}
-.tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.tr:first-child{border-top:0}.acts{display:flex;gap:8px;flex:none}
-.cn{font-size:.85rem;color:var(--mut)}
-h3{margin:0 0 4px;font-size:1.05rem}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media(max-width:520px){.card{padding:16px}.row .btn{flex:1}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f5">
+  <meta name="description" content="Жұлдызға арналған арнайы шақырту.">
+  <title>Жұлдызға шақырту</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff7f5;
+      --ink: #4f2831;
+      --muted: #9b7378;
+      --wine: #762f43;
+      --wine-dark: #572132;
+      --rose: #c77d86;
+      --gold: #d4aa68;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(255, 255, 255, .9), transparent 47%),
+        var(--paper);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(38px, 8vh, 76px) 20px 24px;
+      isolation: isolate;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      color: rgba(199, 125, 134, .28);
+      content: "✦";
+      pointer-events: none;
+    }
+
+    .page::before { top: 22%; left: max(8%, calc(50% - 330px)); font-size: 17px; }
+    .page::after { top: 35%; right: max(8%, calc(50% - 350px)); font-size: 12px; }
+
+    .intro {
+      width: min(100%, 560px);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 17px;
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      width: 25px;
+      height: 1px;
+      background: #dfc5c4;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--wine-dark);
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(2.6rem, 9vw, 4.5rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+
+    .intro-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      font-style: italic;
+    }
+
+    .scene {
+      position: relative;
+      width: min(100%, 520px);
+      height: clamp(390px, 56vh, 500px);
+      min-height: 390px;
+      margin-top: 14px;
+    }
+
+    .envelope-button {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 28px;
+      left: 0;
+      display: block;
+      width: min(340px, 84vw);
+      height: 218px;
+      margin: auto;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      animation: arrive .95s cubic-bezier(.2, .8, .25, 1.15) both;
+    }
+
+    .envelope-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 9px;
+    }
+
+    .envelope {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid rgba(70, 25, 39, .16);
+      border-radius: 8px;
+      background: linear-gradient(145deg, #8d4054, var(--wine) 55%, #69283c);
+      box-shadow: 0 23px 43px rgba(95, 42, 54, .2), 0 5px 10px rgba(95, 42, 54, .09);
+    }
+
+    .envelope::before,
+    .envelope::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .envelope::before {
+      background: linear-gradient(32deg, transparent 49.7%, rgba(255, 225, 215, .12) 50%, transparent 50.4%);
+    }
+
+    .envelope::after {
+      background: linear-gradient(148deg, transparent 49.7%, rgba(255, 225, 215, .1) 50%, transparent 50.4%);
+    }
+
+    .flap {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      height: 65%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(145deg, #9a4d60, #81374d 80%);
+      transform-origin: center top;
+      transition: transform .62s cubic-bezier(.2, .75, .25, 1), opacity .4s ease;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 3;
+      top: 47%;
+      left: 50%;
+      display: grid;
+      width: 49px;
+      height: 49px;
+      place-items: center;
+      border: 1px solid rgba(255, 236, 190, .7);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 27%, #e6c78e, #bf9255 75%);
+      box-shadow: 0 3px 9px rgba(48, 20, 28, .28), inset 0 1px 2px rgba(255, 255, 255, .55);
+      color: #fff6df;
+      font-family: Georgia, serif;
+      font-size: 23px;
+      transform: translate(-50%, -50%);
+      transition: opacity .25s ease, transform .35s ease;
+    }
+
+    .press-cue {
+      position: absolute;
+      z-index: 4;
+      right: 0;
+      bottom: -24px;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: var(--wine-dark);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .press-cue strong {
+      display: inline-grid;
+      min-width: 47px;
+      min-height: 35px;
+      place-items: center;
+      border: 1px solid rgba(118, 47, 67, .24);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .68);
+      font-size: .76rem;
+      letter-spacing: .14em;
+    }
+
+    .press-cue span {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .invitation {
+      position: absolute;
+      z-index: 3;
+      right: 0;
+      bottom: 70px;
+      left: 0;
+      display: flex;
+      width: min(310px, 78vw);
+      min-height: 300px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      padding: 30px 25px 27px;
+      border: 1px solid rgba(168, 122, 104, .26);
+      border-radius: 5px;
+      background:
+        radial-gradient(ellipse at 50% 0, #fff 0, transparent 75%),
+        #fffdf9;
+      box-shadow: 0 13px 35px rgba(87, 33, 50, .16);
+      text-align: center;
+      transform: translateY(155px) scale(.88);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .82s cubic-bezier(.16, 1, .3, 1), opacity .35s ease;
+    }
+
+    .invitation[hidden] { display: none; }
+
+    .invitation:focus { outline: 2px solid var(--gold); outline-offset: 5px; }
+
+    .invitation-kicker {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--wine);
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(2rem, 8vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: .015em;
+    }
+
+    .divider {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 17px 0;
+      color: var(--gold);
+      font-size: .85rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      width: 44px;
+      height: 1px;
+      background: #e7d8c3;
+      content: "";
+    }
+
+    .invitation-copy {
+      max-width: 29ch;
+      margin: 0;
+      color: #65454a;
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(1rem, 3.5vw, 1.14rem);
+      line-height: 1.75;
+    }
+
+    .scene.is-open .invitation {
+      transform: translateY(-30px) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scene.is-open .flap {
+      transform: rotateX(180deg);
+      opacity: .38;
+    }
+
+    .scene.is-open .seal {
+      transform: translate(-50%, -50%) scale(.4) rotate(18deg);
+      opacity: 0;
+    }
+
+    .scene.is-open .press-cue {
+      transform: translateY(5px);
+      opacity: 0;
+    }
+
+    .footnote {
+      margin: -1px 0 0;
+      color: #a98b8c;
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    @keyframes arrive {
+      from { transform: translateY(-110vh) rotate(-7deg); opacity: .35; }
+      to { transform: translateY(0) rotate(0); opacity: 1; }
+    }
+
+    @media (max-height: 700px) {
+      .page { padding-top: 32px; }
+      .scene { height: 390px; }
+    }
+
+    @media (max-width: 420px) {
+      .page { padding-right: 15px; padding-left: 15px; }
+      .scene { margin-top: 3px; }
+      .invitation { min-height: 280px; padding: 24px 19px; }
+      .envelope-button { bottom: 24px; height: 198px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="w" id="app"></div>
-<script>
-const app=document.getElementById('app'),L='ABCDEFGHIJKLMNOP',KEY='ubt:session';
-const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const SUBJ=[
-{id:'excel',name:'MS Excel-дегі нейрондық желіні жобалау',ic:svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M8 4v16M16 4v16"/>')},
-{id:'ai',name:'Жасанды интеллект',ic:svg('<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM12 2v3M12 19v3M2 12h3M19 12h3"/>')},
-{id:'ml',name:'Машиналық оқыту',ic:svg('<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 12h3l3-4M12 12l3 4"/>')},
-{id:'nn',name:'Нейрондық желілер',ic:svg('<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 4M7 17l3-4M14 12l3-5M14 12l3 5"/>')}
-];
-const TOPIC_TESTS=[
-{sid:'excel',title:'MS Excel-дегі нейрондық желіні жобалау',qs:[
-{question:'RBF (радиалды-базистік) желіде кіріс үлгісінің орталық нүктеге жақындығын немен өлшеуге болады?',options:['Бір ұяшық түсі','Евклид қашықтығы','Файл атын ұзындығы','Қаріп өлшемі'],correct:[1]},
-{question:'RBF желісінің құрамдас қабаттары қандай ретпен орналасады?',options:['Жасырын–кіріс–шығыс','Шығыс–жасырын–кіріс','Кіріс–жасырын–шығыс','Жасырын–шығыс–кіріс'],correct:[2]},
-{question:'RBF желісіндегі radial-basis функциясы неге негізделеді?',options:['Сигналдың орталықтан қашықтығына','Кесте бағанының реңіне','Параметрдің кездейсоқ мәтініне','Файлдың кеңейтілуіне'],correct:[0]},
-{question:'Классификация есебінде RBF желісі қай айнымалыларды жіктейді?',options:['Компьютердің барлық баптауларын','Бейнелеу векторын берілген сыныптарға','Мәтін файлдарының атын','Кесте парақтарының санын'],correct:[1]},
-{question:'Модельдегі үлгі векторы x=(x₁, x₂, …, xₙ) нені сипаттайды?',options:['Сыныптың атын ғана','Ұпайлар жиынындағы бір объектінің координаттарын','Желінің қателік матрицасын','Excel парақтарын'],correct:[1]},
-{question:'Деректер нормаланғанда координаталарды қалай түрлендіру мүмкін?',options:['x/|x| түрінде','Тек үтірмен бөлу','Параққа бояу','Бағанды өшіру'],correct:[0]},
-{question:'Стандарттау кезінде бір сипаттаманың барлық мәндерін қалай ортақ шкалаға келтіреді?',options:['Орта және дисперсиямен түрлендіру','Тек ең үлкен мәнге бөлу','Мәндерді өшіру','Жай қиылысу белгісімен'],correct:[0]},
-{question:'Excel-де шарт бойынша қорытынды санын есептейтін функция?',options:['СУММЕСЛИ','ПОИСКПОЗ','СМЕЩ','МАКС'],correct:[0]},
-{question:'OFFSET ағылшынша Excel эквиваленті СМЕЩ функциясы қандай әрекет жасайды?',options:['Берілген диапазоннан тәуелді жылжып тұрған диапазон береді','Екі мәтінді біріктіреді','Шартсыз максимум қайтарады','Деректерді өшіреді'],correct:[0]},
-{question:'ПОИСКПОЗ (MATCH) функциясының тапсырмасы қандай?',options:['Кестедегі ізделетін мәннің орнын табу','Екі санды қосу','Қашықтықты есептеу','Желіні құру'],correct:[0]},
-{question:'МАКС функциясы диапазондан нені қайтарады?',options:['Ең үлкен сандық мәнді','Ең кіші мәнді','Бос ұяшық санын','Файл көлемін'],correct:[0]},
-{question:'RBF желісінде sigma σ параметрі нені сипаттайды?',options:['Радиалды функцияның енін','Шығыс сыныптың мәтінін','Уақыт белдеуі','Ұяшық форматтауы'],correct:[0]},
-{question:'σ параметрі тым кіші болса, не байқалуы мүмкін?',options:['Жергілікті, тар әрекет ететін базистік функция','Барлық деректі бірдей қабылдау','Желінің толығымен өшуі','Кесте қайтадан ашылуы'],correct:[0]},
-{question:'σ параметрі тым үлкен болса, радиалды-базистік функцияның әсері қалай өзгереді?',options:['Өте кең және тегіс болады','Тек нөлге айналады','Тек сынып атын өзгертеді','Интерфейс тілі өзгереді'],correct:[0]},
-{question:'Үйретуші, тест және растаушы жиынтықтар қандай мақсатта бөлінеді?',options:['Желіні оқытуға, бағалауға және параметрді растауға','Файлдарға ат қоюға','Кестені бояуға','Тек есеп шығаруға'],correct:[0]},
-{question:'Жасырын қабаттағы RBF базистік функциялары неге сүйенеді?',options:['Орталықты үлгіге дейінгі Евклид қашықтығына','Соңғы бағанның түсіне','Файл атындағы таңбаға','Монитор жадына'],correct:[0]},
-{question:'Сергіту және сынақ барысында жиынтық дерегі не арқылы бағаланады?',options:['Ескерілген сипаттамалар мен нақты сынып арқылы','Тек формуланың түсі арқылы','Тек парақ атауы арқылы','Тек Excel нөмірі арқылы'],correct:[0]},
-{question:'RBF желісін оқытудың маңызды шарты қандай?',options:['Орталықтар мен σ параметрлерін дерекке сай таңдау','Барлық мәндерді өшіру','Бағандарды керісінше орналастыру','Тек қате дерек пайдалану'],correct:[0]},
-{question:'Желінің жіктеу нәтижесін тексеруде қандай жиынтық пайдаланылады?',options:['Тест жиынтығы','Қаріп жиынтығы','Сурет жиынтығы','Парақ жиынтығы'],correct:[0]},
-{question:'RBF желісінде шығу қабаты қай міндетті орындайды?',options:['Есептелген базистік белсенділіктерді сыныптық нәтижеге түрлендіру','Дерек координатасын енгізу','Кестені форматтау','Функция атын жазу'],correct:[0]},
-{question:'RBF желісінің кіріс векторы қандай ақпаратты ұсынады?',options:['Бір объектінің сандық сипаттамалары','Файлдың сүйек ағашы','Кесте түсі','Компьютер нөмірі'],correct:[0]},
-{question:'Желінің сынып саны шығу нейрондарына қалай әсер етеді?',options:['Әр сыныпқа бөлек шығу бейнесі берілуі мүмкін','Тек кіріс өзгертіледі','Барлық сынып біріктіріледі','Тек қате өшіріледі'],correct:[0]},
-{question:'Нормаланған координаттың x/|x| түріндегі мағынасы?',options:['Әр координат өзінің модулімен салыстырылған','Координаттарды өшіру','Координаттарды терге ауыстыру','Кестені толық тазарту'],correct:[0]},
-{question:'Стандарттау амалынан кейін сипаттамалар неге негізделеді?',options:['Орта және дисперсияға','Тек қате санына','Тек жол түсіне','Тек файл атына'],correct:[0]},
-{question:'Үлгі орталықтары қашықтыққа негізделіп қалай таңдалуы мүмкін?',options:['Өкілдік оқыту нүктелерін таңдау','Кездейсоқ файл атауымен','Қаріп түрімен','Парақ формасымен'],correct:[0]},
-{question:'RBF базистік функцияның радиусы көп болса қандай әсер болады?',options:['Қатарлас нүктелерге кең әсер','Желіні өшіру','Тек сынып мәтінін өзгерту','Дерек босату'],correct:[0]},
-{question:'Сигма σ мәні тым ұсақ болса базистік функция не істейді?',options:['Жергілікті тар пикке айналады','Барлық деректі қабылдайды','Тек максимумды береді','Файлды жабады'],correct:[0]},
-{question:'Сигма σ мәні аралық болса нәтиже қандай?',options:['Көлемі пропорционалды жеңілдік береді','Тек нөл береді','Тек кестені бояйды','Тек бір сынып береді'],correct:[0]},
-{question:'СУММЕСЛИ функциясының үш негізгі аргументі?',options:['Ауқым, шарт, қосылатын ауқым','Тек кесте, түс, ат','Файл, жол, баға','Қаріп, сан, ереже'],correct:[0]},
-{question:'СМЕЩ функциясы қай нысанға негізделеді?',options:['Бастау ұяшығы, жылжыту және өлшемге','Тек кездейсоқ санға','Тек графикке','Тек мәтінге'],correct:[0]},
-{question:'ПОИСКПОЗ не қайтарады?',options:['Ізделетін элементтің реттік орнын','Ең үлкен санды','Қашықтықты','Файл атауын'],correct:[0]},
-{question:'МАКС және ПОИСКПОЗ бірге қай кезде пайдалы?',options:['Максимумның мәні мен орнын табу үшін','Тек мәтінді аудару үшін','Тек бояу үшін','Тек өшіру үшін'],correct:[0]},
-{question:'RBF желісінің қателігін азайту үшін не оңтайландырылғаны мүмкін?',options:['Орталықтар, σ және шығу параметрлері','Тек парақ саны','Тек файл аты','Тек қаріп өлшемі'],correct:[0]},
-{question:'Желіні растау жиынтығы қандай деректерден тұруы тиіс?',options:['Желі оқытқан дерекке қосылмаған деректерден','Тек бірдей оқыту деректерінен','Тек бос ұяшықтардан','Тек кесте атымен'],correct:[0]},
-{question:'Евклид қашықтығы RBF-де нені білдіреді?',options:['Кіріс нүктесі мен орталықтың арақашықтығын','Желінің оқу саны','Сынып саны','Файл өлшемі'],correct:[0]},
-{question:'Бір RBF жасырын нейронның шығуы неге тәуелді?',options:['Орталықтан қашықтыққа','Файл атына','Қаріп түсіне','Парақ санына'],correct:[0]},
-{question:'Класпен салыстыруда RBF үшін қандай таңба қарастырылады?',options:['Нысан векторының координаттары','Тек нысан аты','Тек монитор тілі','Тек күн уақыты'],correct:[0]},
-{question:'Оқыту дерегін нормалау мақсаттарының бірі?',options:['Белгілер масштабын теңестіру','Парақтың түсін сақтау','Қате мәндерді көбейту','Кестені өшіру'],correct:[0]},
-{question:'Тест дерегін қолдану неге оқыту дерегінен бөлек болуы керек?',options:['Желінің жаңа дерекке жалпылау сапасын тексеру','Оқыту уақытын көбейту','Тек көріністі өзгерту','Файл көлемін азайту'],correct:[0]},
-{question:'RBF модельінде базистік функцияларды көбейту нәтижесі?',options:['Күрделі өлшемді жақындауы мүмкін','Қатаң бір сызық пайда болады','Барлық дерек өшеді','Тек бір ұяшық қалуы мүмкін'],correct:[0]},
-{question:'Сыныптық шешімді шығару үшін қандай өлшем қолданылады?',options:['Үлгілерге ең жақын базистік активтіліктер','Тек ұяшықтар саны','Тек әріп саны','Тек файл өлшемі'],correct:[0]},
-{question:'Excel кестесінде RBF есептеуде дерек форматы қандай?',options:['Саны бар бағандар мен сынып бағаны','Тек сурет','Тек дыбыс','Тек бос кесте'],correct:[0]},
-{question:'СМЕЩ функциясы диапазон ішіндегі координаттарды қайда жылжытады?',options:['Жоғары, төмен, солға немесе оңға','Тек экранға','Тек қате дерекке','Тек файлға'],correct:[0]},
-{question:'ПОИСКПОЗ функциясының кілт нұсқасы қандай болуы мүмкін?',options:['Нөлге жақын дәл, шамамен және кері іздеу','Тек файл атауы','Тек түс','Тек қашықтық'],correct:[0]},
-{question:'Желінің сенімдігін тексеретін метрикаға қандай қатынасы бар?',options:['Дұрыс және қате жіктелу үлесі','Тек Excel баған түсі','Тек процессор түрі','Тек принтер'],correct:[0]},
-{question:'Шығыстың қателігі RBF оқытуында қайдан шығады?',options:['Болжанған сынып пен нақты сынып айырмасынан','Тек қашықтық өлшемінен','Тек кесте атынан','Тек файлдын көлемінен'],correct:[0]},
-{question:'Ұлттық сипаттамаларды нормалау кезінде қандай мәндерге жол берілмейді?',options:['Сәйкессіз бос немесе өкіл емес мәндер','Барлық санға','Барлық сыныпқа','Барлық бағанға'],correct:[0]},
-{question:'RBF желісін жобалауда бастапқы қадам қайсы?',options:['Жүйені Excel-де дерек және қабаттар сұлбасымен құру','Тек тақырып жазу','Тек сурет салу','Тек мәтін енгізу'],correct:[0]},
-{question:'Желі қабілетін жақсарту үшін растау уақытына қай дерек не беріледі?',options:['Моделі бұрын көрмеген деректер','Тек оқыту деректері','Тек бос жолдар','Тек сұрақ мәтіні'],correct:[0]},
-{question:'RBF желісінде sigma және орталықтар оқу нәтижесі қалай тексеріледі?',options:['Растаушы деректегі жалпы жіктеу қатесін өлшеу','Тек кесте түсін тексеру','Тек файл атын тексеру','Тек ұяшық санын тексеру'],correct:[0]}]},
-{sid:'ai',title:'Жасанды интеллект',qs:[
-{question:'Жасанды интеллект қандай жүйелер қабілетін біріктіреді?',options:['Тек арифметиканы','Қорытындылау, пайымдау және өзін-өзі түзетуді','Тек мәтін көшіруді','Тек экран сақтауды'],correct:[1]},
-{question:'ЖИ-де білімді модельдеу нені білдіреді?',options:['Адамдағы фактілер мен ережелерді машинаға бейнелеуді','Тек сурет салуды','Тек музыканы ойнатуды','Тек уақытты есептеуді'],correct:[0]},
-{question:'Пайымдауды модельдеу қай үдерісте көрінеді?',options:['Алынған білім бойынша қорытынды шығару','Тек дерек жазу','Тек файл ашу','Тек қағаз басу'],correct:[0]},
-{question:'Білімді ұсынудың негізгі мақсаты қандай?',options:['Білімді машинаның өңдеуіне ыңғайлы структурада сақтау','Тек көшіру','Тек шифрлау','Тек өшіру'],correct:[0]},
-{question:'ЖИ жүйесінің қабілеттері қатарына не кіреді?',options:['Қабылдау, оқу, пайымдау және әрекет ету','Тек басу','Тек бояу','Тек сақтау'],correct:[0]},
-{question:'Қабылдау қабілеті нені қамтамасыз етеді?',options:['Сыртқы ортаны сенсор арқылы көріп, талдауды','Тек енгізу пернесін','Тек кестені ашуды','Тек сілтемені жүруді'],correct:[0]},
-{question:'Білімге сүйеніп әрекет ету мысалы?',options:['Ережелер бойынша шешім қабылдау','Тек кездейсоқ өшіру','Тек бояуды өзгерту','Тек уақытты жылжыту'],correct:[0]},
-{question:'ЖИ жүйесінің өзі оқу қабілеті неге бағынуы мүмкін?',options:['Жаңа дерек пен тәжірибеден параметрлерін түзетуге','Тек тышқан қозғалысына','Тек жарыққа','Тек сағатқа'],correct:[0]},
-{question:'Бейімдеп оқыту негізгі не арқылы жүзеге асады?',options:['Жағдайға және кері байланысқа қарай мінез-құлықты өзгерту','Тек файл атын өзгерту','Тек оқу жүйесін өшіру','Тек текст теру'],correct:[0]},
-{question:'Интервалдық оқыту қай принципке сүйенеді?',options:['Мазмұнды уақыт аралығында қайталап есте сақтауға','Деректі бір рет өшіруге','Тек суретті көбейтуге','Тек формуланы жасауға'],correct:[0]},
-{question:'Прокторинг жүйесі ЖИ арқылы негізінен нені бақылайды?',options:['Тест тапсырудағы ережелер мен мінез-құлықты','Тек монитормен жазғырыншақты','Тек принтерді','Тек сілтемені'],correct:[0]},
-{question:'Ойындық ЖИ қандай стратегияны үйренуі мүмкін?',options:['Марапат пен күй ауысуына негізделген дұрыс әрекетті','Тек музыка қосу','Тек мәтін бояу','Тек экранды өшіру'],correct:[0]},
-{question:'Экономикадағы ЖИ қолдануының мысалы?',options:['Сұраныс пен тәуекелді талдау','Қарындашты үшкірлеу','Тек қағаз басу','Тек уақыт өлшеу'],correct:[0]},
-{question:'Өнеркәсіпте ЖИ қай қызметті атқарады?',options:['Технологиялық процесті бақылау және ақауды болжау','Тек ғимараттың суретін жасау','Тек файлдың атын өзгерту','Тек қолжазбаны көшіру'],correct:[0]},
-{question:'ЖИ қателікке қарсы өз-өзіне түзету қабілетін неге байланысты?',options:['Жаңа дерек және кері байланысқа','Тек қаріпке','Тек қуат көзіне','Тек экран өлшеміне'],correct:[2]},
-{question:'ЖИ анықтамасындағы «ақылға ұқсас әрекет» нені меңзейді?',options:['Адамға тән пайымдау мен шешімді имитациялау','Тек механикалық қозғалысты','Тек сөздік қоры','Тек калькуляторды'],correct:[0]},
-{question:'Коммуникация қабілеті ЖИ-ға нені мүмкіндік етеді?',options:['Адам немесе жүйемен ақпарат алмасуды','Тек сурет сақтау','Тек температураны өлшеу','Тек файлды ашу'],correct:[0]},
-{question:'Қарым-қатынас және тәртіп ЖИ жүйесінде қай бағытқа жатады?',options:['Адамдармен әрекеттесу және мінез-құлықты басқару','Тек желі кабелі','Тек процессор','Тек монитормен'],correct:[0]},
-{question:'Тар және кең ЖИ арасындағы айырмашылық?',options:['Тар ЖИ нақты, кең ЖИ әмбебап адам қабілетіне жақын','Тар ЖИ тек суретке байланысты','Екеуі де бірдей функция','Кең ЖИ тек ойын ойнайды'],correct:[0]},
-{question:'ЖИ этикасында шешімдерді бағалау неге қажет?',options:['Шешімнің әділ, қауіпсіз және түсінікті болуына','Тек жылдамдықты арттыруға','Тек жарықты азайтуға','Тек қаріпті өлшеуге'],correct:[0]},
-{question:'ЖИ-дағы қабылдау қандай дерек түрін өңдей алады?',options:['Көрініс, дыбыс және басқа сенсор деректерін','Тек парақ түсін','Тек файл атауын','Тек принтер санын'],correct:[0]},
-{question:'Табиғи тілді өңдеу ЖИ қабілетінің қайсына жатады?',options:['Қабылдау және коммуникацияға','Тек кесте өңдеуге','Тек экранға','Тек қозғалысқа'],correct:[0]},
-{question:'Білім ұсынуда семантикалық желі не үшін қолданылады?',options:['Объектілер мен олардың қатынастарын бейнелеу','Тек сурет жасыру','Тек цифрды көбейту','Тек файлды өшіру'],correct:[0]},
-{question:'Ережеге негізделген пайымдау қай білімге сүйенеді?',options:['If–then ережелеріне','Тек кездейсоқ дерекке','Тек қашықтыққа','Тек дыбысқа'],correct:[0]},
-{question:'ЖИ жүйесінің оқыту үдерісі не қабылдайды?',options:['Мысалдардан заңдылықты шығару','Тек бір қарапайым ережені','Тек қорытындыны жою','Тек сурет атауын'],correct:[0]},
-{question:'ЖИ-дағы тәртіп тұжырымдамасы нені анықтайды?',options:['Жүйенің реттелген мақсатқа ұмтылатын іс-әрекетін','Тек қағазды','Тек қашықтықты','Тек файлды'],correct:[0]},
-{question:'Агент ЖИ-да «орта» термині нені білдіреді?',options:['Агент әрекет жасайтын сыртқы жағдай','Тек дерек базасы','Тек файл кеңейтімі','Тек дисплей'],correct:[0]},
-{question:'Агент пен орта арасындағы байланыс қай арқылы көрінеді?',options:['Қабылдау және әрекет арқылы','Тек түс арқылы','Тек дыбыс арқылы','Тек қағаз арқылы'],correct:[0]},
-{question:'Интервалдық оқу қай когнитивті принципке сәйкес?',options:['Үзіліспен қайталау есте сақтауды жақсартады','Барлық дерек бір уақытта қайталанады','Есте сақтау өшіріледі','Тек қысқа мәтін оқылады'],correct:[0]},
-{question:'Прокторинг шешімінде ЖИ неге тәуелсіз емес?',options:['Адамды адал тексеру үшін қорытындыны растау қажет','Тек автоматты нәтиже әрқашан толық','Тек камера жоқ','Тек қашықтық жоқ'],correct:[0]},
-{question:'Интеллектуалды ойын агенті неге қызмет етеді?',options:['Тәжірибе арқылы тиімді стратегияны үйренуге','Тек экранды бояуға','Тек дыбыс шығару','Тек мәтін қосуға'],correct:[0]},
-{question:'Экономикадағы ЖИ шешімі қай деректі талдауы мүмкін?',options:['Баға, сұраныс, тәуекел және транзакцияны','Тек сурет түсін','Тек қаріп өлшемін','Тек монитормен'],correct:[0]},
-{question:'Өнеркәсіптік ЖИ қай қателікті болжай алады?',options:['Техникалық аппарат немесе процестегі ақауды','Тек файл атауын','Тек кесте түзетінін','Тек дисплей реңін'],correct:[0]},
-{question:'ЖИ-дағы өзін-өзі түзету қай механизмге сүйенеді?',options:['Қателікке тәуелді параметр мен әрекетті жаңарту','Тек түс өзгерту','Тек сыртқы өшіру','Тек уақытты тоқтату'],correct:[0]},
-{question:'ЖИ диагностикасында түсіндірілушілік неліктен маңызды?',options:['Шешім себебін маман тексере алады','Тек жылдам нәтиже үшін','Тек сурет үшін','Тек тізім үшін'],correct:[0]},
-{question:'ЖІ этикасындағы қарсыласу немесе bias қайдан пайда болады?',options:['Белгіленген дерек пен үлгіні салмақтау әдісінен','Тек қаріптен','Тек компьютер жылдамдығынан','Тек экрандан'],correct:[0]},
-{question:'ЖИ жүйесін қолданудағы жауапкершілік кімге жүктеледі?',options:['Жүйені әзірлеген және пайдаланған адамға','Тек аппаратқа','Тек экранға','Тек месседжге'],correct:[0]},
-{question:'Қауіпсіз ЖИ принципі нені шектейді?',options:['Адамға физикалық немесе моральдық зиян келтіретін әрекетті','Тек сурет реңін','Тек музыка ұзақтығын','Тек кесте мәнін'],correct:[0]},
-{question:'Қолданушы дерегін қорғауда ЖИ не жүргізеді?',options:['Құпияландыру мен рұқсатты бақылауды','Барлық деректі жариялауды','Тек өшіруді','Тек экранға жазуды'],correct:[0]},
-{question:'Келешек күтімді ЖИ қолдануы қай өрісте?',options:['Медицина, көлік, білім және өндіріс','Тек қағаз басуда','Тек бір ойында','Тек қаріпте'],correct:[0]},
-{question:'ЖИ-дағы бейімділік нені білдіреді?',options:['Жағдай мен дерекке сай жаңа шартқа үйрену','Тек стильді өзгерту','Тек месседж өшіру','Тек файл көшіру'],correct:[0]},
-{question:'ЖИ кеңістігіндегі «ақыл» нені қосады?',options:['Пайымдау, шешім және тәжірибеден оқу','Тек үш түсті','Тек қозғалысты','Тек сандарды'],correct:[0]},
-{question:'ЖИ бейнесі мен іс-әрекет қорытындысы қалай байланысады?',options:['Қабылдау–білім–пайымдау–әрекет тізбегі','Тек түс–әріп','Тек кесте–файл','Тек дыбыс–монитор'],correct:[0]},
-{question:'Адам мен ЖИ бірігіп жұмыс жасауы нені білдіреді?',options:['Жалпы қолдау мен ортақ шешім қабылдауды','Тек ЖИ шешімін көшіруді','Тек адам шешімін өшіруді','Тек аппаратты ауыстыруды'],correct:[0]},
-{question:'ЖИ жұмысын тексеру үшін қандай дерек қажет?',options:['Оқу, валидация және сынақ деректерін','Тек сандарды','Тек суретті','Тек мәтінді'],correct:[0]},
-{question:'Пайымдау моделі қай нақты әдіске жатады?',options:['Ережелер, логика және ықтималдыққа','Тек бояуға','Тек өшіруге','Тек сілтемеге'],correct:[0]},
-{question:'ЖИ-дағы білім моделінің сапасы неден анықталады?',options:['Толықтығы, дәлдігі және қолданылу мүмкіндігінен','Тек көлемінен','Тек түсінен','Тек файл атынан'],correct:[0]},
-{question:'Тәртіп пен әрекет ЖИ-да қай модульге енеді?',options:['Агенттің сыртқы ортаға жауап модуліне','Тек қаріпке','Тек принтерге','Тек кесте ұяшығына'],correct:[0]},
-{question:'ЖИ-ны оқу процесіне енгізудің негізгі басымдығы?',options:['Адамға тиімді, ашық және қауіпсіз шешім беру','Тек ең үлкен жылдамдық','Тек ең ұзақ мәтін','Тек ең көп дерек'],correct:[0]},
-{question:'ЖИ-дағы білім және пайымдау моделі қай үдерісті біріктіргені маңызды?',options:['Білуді көрсету мен негізделген шешім жасау','Тек суретті көрсету','Тек деректі өшіру','Тек экранды бояу'],correct:[0]}]},
-{sid:'ml',title:'Машиналық оқыту',qs:[
-{question:'Машиналық оқытудағы мұғаліммен оқытуда модельге не беріледі?',options:['Тек кіріс деректер','Кіріс пен дұрыс шығыс жауаптар','Тек сынып атауларынсыз дерек','Тек кездейсоқ сандар'],correct:[1]},
-{question:'Жіктеу есепінде модель нені болжайды?',options:['Үздіксіз санды','Бір немесе бірнеше сыныптық белгіні','Кесте бағанын','Файл өлшемін'],correct:[1]},
-{question:'Регрессия есебі қай нәтижеге бағытталған?',options:['Сандық немесе үздіксіз мәнге','Тек суретке','Тек дыбысқа','Тек логотипке'],correct:[0]},
-{question:'Мұғалімсіз оқытудың мақсаты қандай?',options:['Белгіленбеген деректегі құрылым немесе топты табу','Тек дұрыс жауапты есте сақтау','Тек қателікті өшіру','Тек деректі көшіру'],correct:[0]},
-{question:'k-орташа (k-means) алгоритмі деректі қалай топтайды?',options:['Ұқсас нысандарды кластерге бөлу','Тек уақыт бойынша','Тек сыныпты мәтінмен','Тек кездейсоқ ретпен'],correct:[0]},
-{question:'Ауытқуды анықтау қандай нысандарды іздейді?',options:['Басқа деректерден ерекше немесе сирек нысандарды','Барлық орташа нысанды','Тек ең үлкен санды','Тек ең төменгі санды'],correct:[0]},
-{question:'Жартылай мұғаліммен оқытуда деректер қалай қолданылады?',options:['Белгіленген мен белгіленбеген деректер бірге пайдаланылады','Тек білгісіз дерек өшіріледі','Тек бірінші баған оқылады','Тек нәтижелер жойылады'],correct:[0]},
-{question:'Күшейтумен оқытуда агент қандай сигнал алады?',options:['Марапат немесе кері байланыс арқылы әрекет кері әсері','Тек тұрақты дұрыс жауап','Тек сурет атауы','Тек қаріп түсі'],correct:[0]},
-{question:'Қарапайым Байес алгоритмі қандай қағидаға негізделеді?',options:['Иықты класс үшін ықтималдық ережелері','Кездейсоқ қаріп','Тек дерек көшіру','Тек кесте бояу'],correct:[0]},
-{question:'Naive Bayes жіктеуінде «naive» сөзі нені білдіреді?',options:['Белгілердің шартты тәуелсіздігі болжанады','Дерек нақты емес','Алгоритм тек қате жасаған','Тек файл жоқ'],correct:[0]},
-{question:'kNN жіктеу алгоритмі жаңа нысанды қалай анықтайды?',options:['Ең жақын k көрші нысандардың сыныбымен','Ең үлкен әріппен','Ең қашық нүктемен','Кездейсоқ сыныппен'],correct:[0]},
-{question:'kNN мен кластерлеуде қолданылатын Евклид арақашықтығы нені өлшейді?',options:['Екі нысан сипаттамалары арасындағы геометриялық қашықтықты','Файл көлемін','Сынып атын','Процессор жылдамдығын'],correct:[0]},
-{question:'Ансамбль әдісі не істейді?',options:['Бірнеше модель нәтижесін біріктіріп қателікті азайтады','Тек бір деректі өшіреді','Тек файл атын өзгертеді','Тек көріністі бояйды'],correct:[0]},
-{question:'Ансамбльдегі bagging қағидасы қандай?',options:['Деректі қайталап үлгілеу және модельді орташалау','Тек бір модельді ұзақ қайталау','Тек деректі өшіру','Тек нәтиже жасыру'],correct:[0]},
-{question:'Машиналық оқытудағы кіріс деректер не деп аталады?',options:['Сипаттамалар немесе features','Тек сынып','Тек мақсат','Тек экран'],correct:[0]},
-{question:'Шығыс дерек немесе мақсат айнымалысы нені көрсетеді?',options:['Модель болжаған немесе берілген жауапты','Тек уақытты','Тек файл өлшемін','Тек қаріпті'],correct:[0]},
-{question:'Негіздеп оқытуда мұғаліммен оқытуға қайталану қалай қолданылады?',options:['Өткен тәжірибені сақтап әрекетті мақсатқа қарай қайта жаңғырту','Тек деректі өшіру','Тек экранды қорғау','Тек сурет бояу'],correct:[0]},
-{question:'Машиналық оқыту мақсатына нені азайтуды жатқызуға болады?',options:['Болжам мен қателік өлшемін оңтайландыру','Кесте түсін','Файл атын','Монитор өлшемін'],correct:[0]},
-{question:'Бақылаусыз оқытуда кластерлеудің артықшылығы?',options:['Белгіленбеген деректегі топ құрылымын табу','Барлық дерекке жауап белгісін қою','Тек санды қосу','Тек суретті басу'],correct:[0]},
-{question:'Негіздеп оқыту компоненттерінің дұрыс тізбегі?',options:['Агент–орта–марапат–кері байланыс','Тек тақырып–мәтін','Тек кіріс–қаріп','Тек файл–экран'],correct:[0]},
-{question:'Машиналық оқыту үлгісі кіріс пен шығыс арасындағы не үйренеді?',options:['Берілген мысалдардан жуықтау заңдылығын','Тек кесте түсін','Тек файл атын','Тек дисплей өлшемін'],correct:[0]},
-{question:'Бақылаумен оқыту дерегіндегі белгі не үшін керек?',options:['Модельге дұрыс шығуды үйрету','Тек дерек көлемін арттыру','Тек нәтижені өшіру','Тек суретке бояу'],correct:[0]},
-{question:'Жіктеу моделі үшін көп кластары бар дерек қай қалай аталады?',options:['Көп сыныпты классификация','Регрессия','Аномалия','Кластерлеу'],correct:[0]},
-{question:'Регрессия нәтижесі қандай тип болуы мүмкін?',options:['Үздіксіз сандық шамалар','Тек сурет','Тек сынып атауы','Тек логикалық флаға'],correct:[0]},
-{question:'k-орташа кластерінде k параметрі нені білдіреді?',options:['Қалаған кластер немесе топ санын','Қашықтық өлшемін','Қате санын','Жол санын'],correct:[0]},
-{question:'Аномалия анықтау қай секторда пайдалы?',options:['Ақау, алаяқтық немесе сирек оқиға бағалау','Тек мәтінді бояу','Тек сурет жүктеу','Тек қаріп ауыстыру'],correct:[0]},
-{question:'Жартылай мұғаліммен оқытуда белгіленбеген дерек неліктен пайдаланылады?',options:['Белгіленген дерек аз болғанда құрылымды толықтыру','Тек дерек мөлшерін арттыру үшін','Тек жадыны толтыру','Тек кестені ұзарту'],correct:[0]},
-{question:'Күшейтумен оқытуда қай тапсырма жиі кездеседі?',options:['Тәжірибе, әрекет және марапат арқылы шешім','Тек кесте толтыру','Тек мәтінді аудару','Тек сурет көшіру'],correct:[0]},
-{question:'Агент қуатын марляртпен арттырған жағдайда не күтіледі?',options:['Қолайлы әрекет мәртебесі артады','Тек кесте аты өзгереді','Тек сурет боялады','Тек дерек өшеді'],correct:[0]},
-{question:'Байес әдісі жаңа дерекке қандай ықтималдықпен қолданылады?',options:['Жаңа evidence негізінде сынып ықтималдығын есептеу','Тек қашықтықты есептеу','Тек рет санына қарай','Тек түсі бойынша'],correct:[0]},
-{question:'KNN алгоритмінде k-ны өзгерту нені өзгертеді?',options:['Шешімге қатысатын көршілер санын','Тек модель атын','Тек дерек атын','Тек қаріп түсін'],correct:[0]},
-{question:'Евклид қашықтығы төмен болса нысандар қалай сипатталады?',options:['Қасиеттері бойынша жақынырақ','Өте алыс','Түрлі сыныптан','Еш байланыссыз'],correct:[0]},
-{question:'Ансамбльде әр модельдің қатесі қалай азайтылады?',options:['Қорытындыны бірнеше әдіспен біріктіру','Тек бірінші нәтижені алу','Тек деректі өшіру','Тек оқу қадамын азайту'],correct:[0]},
-{question:'Bagging әдісінде үлгілер қалай алынады?',options:['Қайтарумен кездейсоқ үлгілеу','Тек бір дерек','Тек ең соңғы дерек','Тек барлық деректі өшіріп'],correct:[0]},
-{question:'Boosting ансамблі нені меңзейді?',options:['Қате жіберген нысандарға көбірек көңіл бөлу','Тек дерек көлемін азайту','Тек барлық модульді өшіру','Тек кездейсоқ шешім'],correct:[0]},
-{question:'Features (сипаттамалар) қай бағытты сипаттайды?',options:['Модельге берілетін дерек бағандарын','Тек шығыс атын','Тек уақытқа','Тек экранға'],correct:[0]},
-{question:'Label (белгі) мұғаліммен оқытуда не береді?',options:['Мысалға сәйкес дұрыс жауапты','Тек уақытты','Тек қашықтықты','Тек файл көлемін'],correct:[0]},
-{question:'Валидация дерегі параметрді баптау үшін не істейді?',options:['Модельді үлгілеуді бақылап, гиперпараметрін түзетеді','Тек шығысты өшіреді','Тек сыныпты өзгертеді','Тек деректі бояйды'],correct:[0]},
-{question:'Артық үйренуді болдырмаудың бір жолы?',options:['Тексеру дерегімен ерте тоқтату немесе регуляризация','Барлық деректі көбейту','Тек бір бағанды алу','Тек кездейсоқ жауап беру'],correct:[0]},
-{question:'Модельді бағалауда precision метрикасы нені көрсетеді?',options:['Оң деп жіктелгендердің қаншасы шын оң','Барлық дерек санын','Оқу уақытын','Файл өлшемін'],correct:[0]},
-{question:'Recall метрикасы нені өлшейді?',options:['Шын оң нысандарды қанша табылғанын','Барлық теріс мәнді','Тек ойдан шығарылған санды','Тек кластер санын'],correct:[0]},
-{question:'KNN-де ең жақын көрші алгоритмі неге сүйенеді?',options:['Евклид немесе басқа арақашықтық өлшемге','Тек атқа','Тек түске','Тек өшіруге'],correct:[0]},
-{question:'Кластерлеу шығысындағы кластер не білдіреді?',options:['Ұқсас сипаттамалы нысандар тобын','Жасырын мәтінді','Тек бір санды','Тек бос деректі'],correct:[0]},
-{question:'Бақылаусыз оқытуда мұғалім жоқ болса не қолданылмайды?',options:['Дұрыс шығыс белгілері','Кіріс сипаттамалары','Кластерлеу','Дерек үлгісі'],correct:[0]},
-{question:'Модельдің жалпылау қабілеті нені тексереді?',options:['Көрмеген деректе қаншалықты жақсы істейді','Тек оқыту дерегін','Тек файл атын','Тек монитор түсін'],correct:[0]},
-{question:'Негіздеп оқытуда мерзімдік марапат нені өзгертеді?',options:['Агенттің болашақ әрекетін ыңғайлы бағытқа баулиды','Тек дерек мәнін','Тек қаріпті','Тек экранды'],correct:[0]},
-{question:'Агент ортасы қандай қайта байланыс береді?',options:['Әрекеттің нәтижесі мен күйдік ақпарат','Тек сурет','Тек мәтін','Тек қашықтық'],correct:[0]},
-{question:'Мағынасыз қатені азайту үшін Байес немесе KNN қай қадамда маңызды?',options:['Дерекке негізделген болжамды қалыптастыру','Тек деректі өшіру','Тек кестені бояу','Тек файлды аттау'],correct:[0]},
-{question:'Машиналық оқыту тапсырмасының жалпы формасы?',options:['Кіріс деректерден шығу заңдылығын оқыту','Тек қаріп мөлшерін сақтау','Тек сурет көшіріп қою','Тек мәтінді өшіру'],correct:[0]},
-{question:'Машиналық оқыту нәтижесін растау үшін дерек қандай түрде бөлу қажет?',options:['Оқу, растау және тест деректеріне бөлу','Тек бір бағанға бөлу','Тек суретке бөлу','Тек тақырыпқа бөлу'],correct:[0]}]},
-{sid:'nn',title:'Нейрондық желілер',qs:[
-{question:'Биологиялық нейронның дендриті қандай қызмет атқарады?',options:['Сигналды нейрон денесіне қабылдау','Импульсті сыртқа жіберу','Синапсты өшіру','Салмақты өзгерту'],correct:[0]},
-{question:'Аксонның негізгі қызметі?',options:['Нейроннан жауабын келесі нысанға жеткізу','Кірісті қабылдау','Синапсты бөлу','Ақпаратты сақтауды өшіру'],correct:[0]},
-{question:'Синапс нейрондар арасында нені реттейді?',options:['Сигнал беру күші мен байланыс бағын','Қаріп өлшемін','Файл кеңейтілуін','Парақ түсін'],correct:[0]},
-{question:'Жасанды нейронның salмақтары нені көрсетеді?',options:['Әр кірістің ықпал дәрежесін','Тек қате санын','Тек аксон ұзындығын','Тек нәтиже атауын'],correct:[0]},
-{question:'Жасанды нейрондағы сумматор net мәнін қалай есептейді?',options:['Салмақталған кірістер мен bias қосындысы ретінде','Тек үлкен кіріс ретінде','Тек қашықтықпен','Тек кездейсоқ сан ретінде'],correct:[0]},
-{question:'Нейронның out мәні не арқылы алынады?',options:['net мәніне белсендіру функциясын қолдану','Кіріс санын өшіру','Тек bias өзгерту','Тек аксон ұзарту'],correct:[0]},
-{question:'Бірреттік секіріс активтендіру функциясында net нөлден үлкен болса?',options:['out = 1','out = net','out = -1','out = 0'],correct:[0]},
-{question:'Сигмоид активтендіру функциясының формасы қандай нәтиже береді?',options:['0 мен 1 аралығындағы тегіс қисық','Тек бүтін 0 немесе 1','Кездейсоқ шу','Тек теріс мән'],correct:[0]},
-{question:'Нейрон желісінде кіріс қабаты нені қабылдайды?',options:['Тікелей сипаттамалық деректі','Жасырын нейрондардан ғана қателікті','Тек соңғы сыныпты','Тек оқу жылдамдығын'],correct:[0]},
-{question:'Жасырын қабаттың міндеті?',options:['Кіріс белгілерін аралық көрініске түрлендіру','Тек шығыс сыныпты шығару','Тек датаны көшіріп сақтау','Тек дерек өлшемін өзгерту'],correct:[0]},
-{question:'Шығыс қабаты соңында нені береді?',options:['Желі есептеген қорытынды немесе сынып ықтималдығын','Тек бастапқы сипаттаманы','Тек кіріс деректі','Тек bias мәтінін'],correct:[0]},
-{question:'Dataset желіні оқытуда нені қамтиды?',options:['Кіріс сипаттамалары мен сәйкес мақсаттарды','Тек салмақ есебін','Тек файл кеңейтілуін','Тек процессор мәнін'],correct:[0]},
-{question:'Итерация (iteration) термині қандай үдерісті атайды?',options:['Оқу алгоритмінің бір толық қадамын','Барлық деректі өшіруді','Тек бір синапсты','Тек бір қабатты'],correct:[0]},
-{question:'Эпоха (epoch) дегеніміз не?',options:['Жиынтықтың барлық мысалдары арқылы толық өткен оқу','Тек бір мысалдың саны','Тек бір қабаттың саны','Тек бір кластердің саны'],correct:[0]},
-{question:'Орташа квадраттық қате (MSE) нені білдіреді?',options:['Шығыс пен нақты мән айырмасындағы квадраттардың ортасын','Тек кіріс мәндерінің максимумын','Тек кезең санын','Тек bias мәнін'],correct:[0]},
-{question:'Желідегі ауытқу (қате) қайдан туындайды?',options:['Болжам мен нақты мақсаттың айырмасынан','Тек файл атауынан','Тек кесте түсінен','Тек аксоннан'],correct:[0]},
-{question:'Бірқабатты желі қандай құрылымнан тұрады?',options:['Кіріс пен шығыс қабатынан','Тек үшжасырын қабаттан','Тек bias-сыз нейроннан','Тек RBF-сыз шығыстан'],correct:[0]},
-{question:'Көпқабатты желіде қарама-қарсы бағыттағы оқыту не деп аталады?',options:['Кері тарату','Тікелей таралу','Сигмоид қатесі','Сынақ кластері'],correct:[0]},
-{question:'Кері тарату алгоритмі не түзетеді?',options:['Қате бойынша салмақ пен bias параметрлерін','Тек деректердің атауын','Тек шығыс қабатты өшіру','Тек экранды'],correct:[0]},
-{question:'Желіні оқытудың соңғы мақсаты?',options:['Қате шамасын азайтатын параметрлер табу','Барлық деректі өшіру','Тек файл атауын өзгерту','Тек бір кірісті көбейту'],correct:[0]},
-{question:'Биологиялық нейронның дендриттері шығу үшін не жүргізеді?',options:['Көп сыртқы импульсті қабылдайды','Ақпаратты өшіреді','Тек синапс жасайды','Тек аксон ұзартуда'],correct:[0]},
-{question:'Синапс күші жасанды нейронда қалай беріледі?',options:['Салмақ мәні арқылы','Файл атынан','Қаріп түсімен','Экран өлшемімен'],correct:[0]},
-{question:'Сумматорға bias нені қосады?',options:['Нейронның жылжу немесе табалдырық параметрін','Тек қашықтықты','Тек көріністі','Тек файлды'],correct:[0]},
-{question:'net мәні қандай формулаға ұқсайды?',options:['Σ(wᵢxᵢ)+bias','Тек x+y','Тек w×bias','Тек сыртқы q'],correct:[0]},
-{question:'Белсендіру функциясы net мәнін неліктен түрлендіреді?',options:['Нейронға сызықты емес жауап беру','Тек дерек өшіру','Тек білім сақтау','Тек файл көшіру'],correct:[0]},
-{question:'Сигмоидтың қанағаттандыратын қасиеті?',options:['net нақты болса тегіс 0 мен 1 аралығына береді','Тек 0 немесе 100 береді','Тек теріс береді','Тек кездейсоқ береді'],correct:[0]},
-{question:'Тек бір секіріс функциясы қандай шығыс береді?',options:['net >= 0 үшін 1, әлде 0','Әрқашан 0','Әрқашан 0.5','Тек net'],correct:[0]},
-{question:'Тікелей таралу желісінде дерек қай бағытпен жүреді?',options:['Кірістен шығуға қарай қабаттар бойымен','Шығысынан кірісіне кері','Тек бір қабатта','Тек кездейсоқ'],correct:[0]},
-{question:'Кері таралу қай бағытта жүреді?',options:['Шығыстан кіріске жауабына қарай','Кірістен шығуға бірінші','Тек орталықтан','Тек бір синапстан'],correct:[0]},
-{question:'Кері таралуда түзету нені азайтады?',options:['Қате бойынша шығын функциясын','Тек сұрақ санын','Тек файл өлшемін','Тек экран түсін'],correct:[0]},
-{question:'Dataset-тың әр мысалы желіге не береді?',options:['Кіріс векторы мен нақты мақсат','Тек сурет','Тек синапс','Тек қате'],correct:[0]},
-{question:'Бір итерацияда алгоритм не жасайды?',options:['Бір оқу қадамын немесе топты өңдейді','Барлық оқу процессін өшіреді','Тек дерек қосады','Тек кестені бояйды'],correct:[0]},
-{question:'Эпохада барлық дерек қалай өтеді?',options:['Әр мысал кемінде бір рет желі арқылы өтуі мүмкін','Тек соңғы мысал','Тек бірінші мысал','Тек кездейсоқ сұрақ'],correct:[0]},
-{question:'MSE формуласы қандай компоненттен тұрады?',options:['Қателік квадраттарының ортасы','Тек күтілген мән','Тек қашықтық','Тек цикл саны'],correct:[0]},
-{question:'Желілік қате сигналын азайтудың әдісі?',options:['Салмақтар мен bias-ты градиентке қарай түзету','Тек деректі өшіру','Тек экранды қоспау','Тек синапсты өзгерту'],correct:[0]},
-{question:'Бірқабатты желі сызықтық жіктелуден не істей алады?',options:['Тек сызықтық мәндерді бөлу','Күрделі кеңейтілген қисықты','Барлық суретті тану','Тек дауысты'],correct:[0]},
-{question:'Көпқабатты желі күрделіні не үшін үйренеді?',options:['Иерархиялық белгілер мен сызықты емес үлгілер','Тек дерек көшіру','Тек бір санды','Тек мәтінге'],correct:[0]},
-{question:'Жасырын қабаттың нейрон саны неге әсер етеді?',options:['Желідің күрделі қисықтарды бейнелеу сыйымдылығына','Тек кесте түсіне','Тек файл атына','Тек процессорға'],correct:[0]},
-{question:'Шығыс нейронның саны қайдан анықталады?',options:['Қажетті сынып немесе сандық мән санынан','Тек кіріс файлынан','Тек кезеңнен','Тек қаріптен'],correct:[0]},
-{question:'Кері байланыс желі оқытуында нені білдіреді?',options:['Қате негізінде параметрді жаңарту','Тек суретке жауап','Тек деректі өшіру','Тек қашықтықты өшіру'],correct:[0]},
-{question:'Желіні тесттеу кезеңі неге тірек болады?',options:['Жаңа деректегі жалпылау дәлдігін тексеру','Тек оқыту дерегін оқу','Тек мәтіндік файл','Тек салмақтарды көшіру'],correct:[0]},
-{question:'Желінің артық үйренуі қай жағдайда көрінеді?',options:['Оқыту дерегінде жақсы, тестте нашар','Екеуінде де нашар','Екеуінде де өте жақсы','Тек бір деректе'],correct:[0]},
-{question:'Артық үйренуді азайтудың бір жолы?',options:['Регуляризация немесе dropout қолдану','Барлық деректі өшіру','Тек тестті өшіру','Тек қабатты азайту'],correct:[0]},
-{question:'Dropout оқыту кезінде нені жасайды?',options:['Кейбір нейрондарды кездейсоқ өшіреді','Барлық нейронды өшіреді','Тек кірісті өшіреді','Тек шығысты өшіреді'],correct:[0]},
-{question:'Сигмоид пен ReLU арасындағы бір айырмашылық?',options:['Sigmoid 0-1 диапазон, ReLU терісті нөлдейді','Екеуі де терісті нөлдейді','Екеуі бірдей бүтін','Екеуі бірдей текст'],correct:[0]},
-{question:'Нейрон желісінің растау дерегі қай үдерісте?',options:['Модель оқытылмаса да тестте шығады','Тек оқытуда','Тек кестеде','Тек файлда'],correct:[0]},
-{question:'Желінің параметріне қай компонент жатады?',options:['Салмақ және bias','Тек дерек аты','Тек қашықтық','Тек сұрақ'],correct:[0]},
-{question:'Нейрон желісіндегі «қате» қандай ұғым?',options:['Болжанған шығыс пен нақты мақсат айырмасы','Тек нейрон атындағы қатенің саны','Тек қашықтық','Тек файл өлшемі'],correct:[0]},
-{question:'Желіні жіктеу мақсаты неге қолданылады?',options:['Кіріс сыныбын анықтау','Тек санды шығару','Тек кестені бояу','Тек мәтінді өшіру'],correct:[0]},
-{question:'Нейрон желісін растағанда ең маңызды нәтиже қайсы?',options:['Жаңа дерек бойынша жалпылау және қате үлесі','Тек оқу дерегіндегі қате','Тек файл өлшемі','Тек экран түсі'],correct:[0]}]}
-];
-TOPIC_TESTS.forEach((topic,topicIndex)=>{
-  topic.qs.forEach((q,questionIndex)=>{
-    const oldCorrect=q.correct[0],answer=q.options[oldCorrect],desired=(questionIndex+topicIndex)%4;
-    q.options.splice(oldCorrect,1);
-    q.options.splice(desired,0,answer);
-    q.correct=[desired];
-  });
-});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-const same=(a,b)=>a.length===b.length&&[...a].sort().every((x,i)=>x===b[i]);
-const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let S=lget('ubt:session')||{view:'home'},TESTS=lget('ubt:tests')||[],DB=null,UID=null,ready=false,loaded=false,warned=false,armed=null,tmr;
-TOPIC_TESTS.forEach((topic,index)=>{
-  if(!TESTS.some(t=>t.sid===topic.sid&&t.title===topic.title)){
-    TESTS.push({...topic,id:'seed-'+topic.sid,ts:Date.now()+index});
-  }
-});
-lset('ubt:tests',TESTS);
-const sub=()=>SUBJ.find(s=>s.id===S.sid);
-const cur=()=>TESTS.find(t=>t.id===S.tid);
-const QS=()=>cur().qs;
-const $=q=>document.querySelector(q);
-function save(){S.ts=Date.now();lset('ubt:session',S);clearTimeout(tmr);tmr=setTimeout(()=>{if(DB&&UID)DB.doc('data/users/'+UID+'/session').set(JSON.parse(JSON.stringify(S))).catch(()=>{})},500)}
-if(S.view!=='home'&&!sub())S={view:'home'};
-const elapsed=()=>S.view==='result'?S.time:Math.floor((Date.now()-S.t0)/1000);
-const score=()=>QS().reduce((n,q,i)=>n+(same(S.ans[i]||[],q.correct)?1:0),0);
-const err=m=>`<div class="err">${esc(m)}</div>`;
-async function addTest(title,qs){
-  const t={sid:S.sid,title,qs,ts:Date.now()};
-  try{if(!DB)throw 0;t.id=(await DB.collection('tests').add(t)).id}catch(e){t.id='l'+Date.now()}
-  if(!TESTS.some(x=>x.id===t.id))TESTS.push(t);
-  lset('ubt:tests',TESTS);return t.id;
-}
-function delTest(id){
-  TESTS=TESTS.filter(t=>t.id!==id);lset('ubt:tests',TESTS);
-  if(DB&&id[0]!=='l')DB.doc('tests/'+id).delete().catch(()=>{});
-}
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">YOU GOT A MAIL!</p>
+      <h1>Жұлдызға</h1>
+      <p class="intro-note">Саған арналған кішкентай тосынсый</p>
+    </header>
 
-function parse(t){
-  let d;
-  try{d=JSON.parse(t)}catch(e){
-    try{d=JSON.parse(t.replace(/^\s*\/\/.*$/gm,'').replace(/([\]"\d])[ \t]*\/\/[^\n]*/g,'$1').replace(/,\s*([\]}])/g,'$1'))}
-    catch(e2){throw new Error('JSON форматы қате, тексеріп қайта енгізіңіз.')}
-  }
-  if(!Array.isArray(d)||!d.length)throw new Error('JSON — бос емес сұрақтар тізімі [ ... ] болуы керек.');
-  return d.map((q,i)=>{
-    const n=i+1;
-    if(!q||typeof q.question!=='string'||!q.question.trim())throw new Error(`${n}-сұрақта «question» мәтіні жоқ.`);
-    if(!Array.isArray(q.options)||q.options.length<2||q.options.length>L.length)throw new Error(`${n}-сұрақта «options» кемінде 2 жауап нұсқасынан тұруы керек.`);
-    const c=Array.isArray(q.correct)?q.correct:[q.correct];
-    if(!c.length||c.some(x=>!Number.isInteger(x)||x<0||x>=q.options.length))throw new Error(`${n}-сұрақта «correct» индекстері қате (0-ден ${q.options.length-1}-ге дейін болуы керек).`);
-    return{question:q.question,options:q.options.map(String),correct:[...new Set(c)].sort((a,b)=>a-b)};
-  });
-}
+    <section class="scene" id="scene" aria-label="Шақырту открыткасы">
+      <article class="invitation" id="invitation" tabindex="-1" aria-labelledby="invitation-title" hidden>
+        <p class="invitation-kicker">арнайы шақырту</p>
+        <h2 id="invitation-title">шақырту</h2>
+        <div class="divider" aria-hidden="true">✦</div>
+        <p class="invitation-copy">сізді 23.12.2026 сағат 22:30 ға Pablo ресторанына шақырамын</p>
+      </article>
 
-function home(){
-  app.innerHTML=`<div class="top"><span class="brand">ҰБТ дайындық</span><span class="sync" id="sync"></span></div>
-  <h1>Информатика бойынша тесттер</h1>
-  <p class="lead">Төрт тақырыптан бірін таңдаңыз. Әр тестте 50 сұрақ бар, соңында нәтиже, пайыз, балл және қателер тізімі шығарылады.</p>
-  <div class="grid">${SUBJ.map(s=>`<button class="sc" data-s="${s.id}"><span class="ic">${s.ic}</span><b>${s.name}</b><span class="cn">Тесттер: ${TESTS.filter(t=>t.sid===s.id).length}</span><span class="go">Тестке өту</span></button>`).join('')}</div>`;
-}
+      <button class="envelope-button" id="open-invitation" type="button" aria-expanded="false" aria-controls="invitation" aria-label="Шақыртуды ашу үшін басыңыз">
+        <span class="envelope" aria-hidden="true">
+          <span class="flap"></span>
+          <span class="seal">✦</span>
+        </span>
+        <span class="press-cue" aria-hidden="true">
+          <strong>БАС</strong>
+          <span>хат ашу үшін</span>
+        </span>
+      </button>
+    </section>
 
-const list=()=>{const a=TESTS.filter(t=>t.sid===S.sid).sort((x,y)=>x.ts-y.ts);return a.length?a.map(t=>`<div class="tr"><span><b>${esc(t.title)}</b><br><small class="mut">${t.qs.length} сұрақ</small></span><span class="acts"><button class="btn sm" data-b="${t.id}">Бастау</button><button class="btn ghost sm" data-d="${t.id}">${armed===t.id?'Растау':'Өшіру'}</button></span></div>`).join(''):'<p class="hint">Әзірге тест жоқ. Төмендегі формаға тақырып атын жазып, JSON қойыңыз.</p>'};
-const renderList=()=>{const l=$('#list');if(l)l.innerHTML=list()};
-function subject(){
-  const d=S.draft&&S.draft.sid===S.sid?S.draft:{t:'',j:''};
-  app.innerHTML=`<div class="top"><button class="brand" id="home">‹ Басты бет</button><span class="sync" id="sync"></span></div>
-  <h1>${sub().name}</h1>
-  <p class="lead">Тақырыпқа дайын тестті бастасаңыз болады немесе өзіңіздің сұрақтарыңызды JSON форматында қосуға болады.</p>
-  <div class="card" style="margin-bottom:16px"><h3>Сақталған тесттер</h3><div id="list">${list()}</div></div>
-  <div class="card"><h3>Жаңа тақырып қосу</h3>
-    <input type="text" id="title" placeholder="Тақырыптың аты, мысалы: Ежелгі дүние" maxlength="120" aria-label="Тақырыптың аты" value="${esc(d.t)}">
-    <textarea id="json" spellcheck="false" aria-label="JSON сұрақтар базасы" placeholder='[{"question":"…","options":["…","…"],"correct":[0]}]'>${esc(d.j)}</textarea>
-    <div id="msg" role="alert"></div>
-    <div class="row"><button class="btn" id="add">Қосу</button><button class="btn ghost" id="addgo">Қосып, бастау</button><button class="btn ghost" id="sample">Үлгі JSON-ды көшіру</button></div>
-  </div>`;
-}
+    <p class="footnote">Жылы ықыласпен · 23 желтоқсан</p>
+    <p class="sr-only" id="announcement" aria-live="polite"></p>
+  </main>
 
-function test(){
-  const Q=QS(),q=Q[S.cur],a=S.ans[S.cur]||[],m=q.correct.length>1,last=S.cur===Q.length-1;
-  app.innerHTML=`<div class="top"><span><b>${esc(cur().title)}</b><br><small class="mut">${sub().name}</small></span><span class="timer" id="tm" aria-label="Өткен уақыт">${fmt(elapsed())}</span></div>
-  <nav class="nav" aria-label="Сұрақтар">${Q.map((_,i)=>`<button class="n${i===S.cur?' cur':''}${(S.ans[i]||[]).length?' done':''}" data-n="${i}" aria-label="${i+1}-сұрақ">${i+1}</button>`).join('')}</nav>
-  <section class="card"><p class="cnt">${S.cur+1} / ${Q.length}</p><h2>${esc(q.question)}</h2>
-  ${m?'<p class="hint">Бірнеше жауап таңдаңыз.</p>':''}
-  ${q.options.map((o,i)=>`<label class="opt${a.includes(i)?' on':''}"><input type="${m?'checkbox':'radio'}" name="o" value="${i}"${a.includes(i)?' checked':''}><span class="k">${L[i]}</span><span>${esc(o)}</span></label>`).join('')}</section>
-  <div id="warn"></div>
-  <div class="row sp"><button class="btn ghost" id="pv"${S.cur?'':' disabled'}>Алдыңғы сұрақ</button>${last?'<button class="btn" id="fin">Тестті аяқтау</button>':'<button class="btn" id="nx">Келесі сұрақ</button>'}</div>`;
-}
+  <script>
+    const scene = document.getElementById("scene");
+    const openButton = document.getElementById("open-invitation");
+    const invitation = document.getElementById("invitation");
+    const announcement = document.getElementById("announcement");
 
-function result(){
-  const Q=QS(),sc=score(),t=Q.length,p=Math.round(sc/t*100),sec=S.time;
-  const wrong=t-sc;
-  app.innerHTML=`<div class="top"><span class="brand">${esc(cur().title)}</span></div>
-  <h1>Тест нәтижесі</h1>
-  <div class="card"><div class="res"><div class="pct">${p}%</div><p class="stat"><b>${sc} / ${t}</b>жинаған балл</p><p class="stat"><b>${sc}</b>дұрыс жауап</p><p class="stat"><b>${wrong}</b>қате жауап</p><p class="stat"><b>${Math.floor(sec/60)} мин ${sec%60} сек</b>жұмсалған уақыт</p></div>
-  <div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div></div>
-  <div class="row"><button class="btn" id="retry">Қайта тапсыру</button><button class="btn ghost" id="home">Басты бетке оралу</button></div>
-  <h2 style="margin-top:36px">Қатемен жұмыс</h2>
-  ${Q.map((q,i)=>{
-    const a=S.ans[i]||[],ok=same(a,q.correct);
-    return `<section class="card rv ${ok?'ok':'bad'}"><p class="cnt">${i+1}-сұрақ</p><h2 style="margin-bottom:8px">${esc(q.question)}</h2>
-    <p class="st">${ok?'Дұрыс':a.length?'Қате':'Жауап берілмеген'}</p>
-    ${q.options.map((o,j)=>{const c=q.correct.includes(j),w=a.includes(j)&&!c;
-      return `<div class="ro${c?' c':w?' w':''}"><span><b>${L[j]}.</b> ${esc(o)}</span><span class="tag">${c?(a.includes(j)?'Дұрыс жауап, сіз таңдадыңыз':'Дұрыс жауап'):w?'Сіздің қате жауабыңыз':''}</span></div>`}).join('')}</section>`}).join('')}
-  <div class="row"><button class="btn" id="retry2">Қайта тапсыру</button><button class="btn ghost" id="home2">Басты бетке оралу</button></div>`;
-}
+    openButton.addEventListener("click", () => {
+      if (openButton.getAttribute("aria-expanded") === "true") return;
 
-function render(){
-  if(['test','result'].includes(S.view)&&!cur()){
-    if(ready&&(loaded||!DB)){S={view:'home'};save();return render()}
-    app.innerHTML='<p class="lead">Жүктелуде…</p>';return;
-  }
-  ({home,subject,test,result})[S.view]();setSync();window.scrollTo(0,0);
-}
-function setSync(){const e=$('#sync');if(e)e.textContent=!ready?'':DB?'Ортақ база қосулы':'Тесттер осы құрылғыда сақталады'}
-function refresh(){
-  if(S.view==='home')home(),setSync();
-  else if(S.view==='subject')renderList();
-  else render();
-}
-function begin(id){S={view:'test',sid:S.sid,tid:id,ans:{},cur:0,t0:Date.now()};save();warned=false;render()}
-async function submit(go){
-  const ti=$('#title').value.trim(),m=$('#msg');
-  if(!ti){m.innerHTML=err('Тақырыптың атын жазыңыз.');return}
-  let qs;try{qs=parse($('#json').value)}catch(x){m.innerHTML=err(x.message);return}
-  const id=await addTest(ti,qs);S.draft=null;
-  if(go)return begin(id);
-  $('#title').value='';$('#json').value='';save();renderList();
-  m.innerHTML=`<div class="note">«${esc(ti)}» сақталды.</div>`;
-}
-
-app.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const id=b.id;
-  if(b.dataset.d){
-    if(armed===b.dataset.d){delTest(armed);armed=null}else armed=b.dataset.d;
-    renderList();return;
-  }
-  armed=null;
-  if(b.dataset.s){S={view:'subject',sid:b.dataset.s};save();render()}
-  else if(b.dataset.b)begin(b.dataset.b);
-  else if(id==='home'||id==='home2'){S={view:'home'};save();render()}
-  else if(id==='sample'){
-    const j=JSON.stringify(TOPIC_TESTS.find(t=>t.sid===S.sid)?.qs||TOPIC_TESTS[0].qs,null,2);
-    $('#json').value=j;if(!$('#title').value)$('#title').value='Үлгі тақырып';
-    S.draft={sid:S.sid,t:$('#title').value,j};save();
-    try{navigator.clipboard.writeText(j)}catch(x){}
-    $('#msg').innerHTML='<div class="note">Үлгі өріске қойылды.</div>';
-  }
-  else if(id==='add')submit(false);
-  else if(id==='addgo')submit(true);
-  else if(b.dataset.n!==undefined){S.cur=+b.dataset.n;save();render()}
-  else if(id==='pv'){S.cur--;save();render()}
-  else if(id==='nx'){S.cur++;save();render()}
-  else if(id==='fin'){
-    const left=QS().filter((_,i)=>!(S.ans[i]||[]).length).length;
-    if(left&&!warned){warned=true;$('#warn').innerHTML=err(`Жауап берілмеген сұрақтар: ${left}. Аяқтау үшін батырманы қайта басыңыз.`);return}
-    S.time=elapsed();S.view='result';save();render();
-  }
-  else if(id==='retry'||id==='retry2')begin(S.tid);
-});
-
-app.addEventListener('input',e=>{
-  if(S.view!=='subject'||!['title','json'].includes(e.target.id))return;
-  S.draft={sid:S.sid,t:$('#title').value,j:$('#json').value};save();
-});
-
-app.addEventListener('change',e=>{
-  if(S.view!=='test'||e.target.name!=='o')return;
-  const v=[...app.querySelectorAll('input[name=o]')];
-  S.ans[S.cur]=v.filter(x=>x.checked).map(x=>+x.value);save();
-  v.forEach(x=>x.closest('.opt').classList.toggle('on',x.checked));
-  app.querySelector('.n.cur').classList.toggle('done',S.ans[S.cur].length>0);
-});
-
-setInterval(()=>{const t=document.getElementById('tm');if(t&&S.view==='test')t.textContent=fmt(elapsed())},1000);
-render();
-(async()=>{
-  let applied=false;
-  try{
-    const c=window.claude;
-    if(c&&c.use){
-      DB=await Promise.race([c.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
-      if(DB){const u=await c.use('user');UID=u?await u.id():null}
-    }
-  }catch(e){DB=null}
-  if(DB&&UID){
-    try{
-      const d=await DB.doc('data/users/'+UID+'/session').get(),r=d.exists&&d.data();
-      if(r&&r.view&&r.ts>(S.ts||0)){S=r;lset('ubt:session',S);applied=true}else save();
-    }catch(e){}
-  }
-  ready=true;
-  if(DB){
-    DB.collection('tests').onSnapshot(sn=>{
-      TESTS=[...sn.docs.map(d=>({...d.data(),id:d.id})),...TESTS.filter(t=>t.id[0]==='l')].sort((x,y)=>x.ts-y.ts);
-      lset('ubt:tests',TESTS);loaded=true;refresh();
-    },()=>{loaded=true;refresh()});
-    setTimeout(()=>{if(!loaded){loaded=true;refresh()}},10000);
-  }
-  if(applied||!DB||S.view==='test'||S.view==='result')render();else refresh();
-})();
-</script>
+      invitation.hidden = false;
+      scene.classList.add("is-open");
+      openButton.setAttribute("aria-expanded", "true");
+      openButton.setAttribute("aria-label", "Шақырту ашылды");
+      announcement.textContent = "Жұлдызға арналған шақырту ашылды.";
+      invitation.focus({ preventScroll: true });
+    });
+  </script>
 </body>
 </html>
