@@ -1,421 +1,97 @@
 <!doctype html>
 <html lang="kk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff7f5">
-  <meta name="description" content="Жұлдызға арналған арнайы шақырту.">
-  <title>Жұлдызға шақырту</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #fff7f5;
-      --ink: #4f2831;
-      --muted: #9b7378;
-      --wine: #762f43;
-      --wine-dark: #572132;
-      --rose: #c77d86;
-      --gold: #d4aa68;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-width: 320px;
-      min-height: 100vh;
-      margin: 0;
-      overflow-x: hidden;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 50% 43%, rgba(255, 255, 255, .9), transparent 47%),
-        var(--paper);
-      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-    }
-
-    .page {
-      position: relative;
-      display: flex;
-      min-height: 100vh;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: clamp(38px, 8vh, 76px) 20px 24px;
-      isolation: isolate;
-    }
-
-    .page::before,
-    .page::after {
-      position: absolute;
-      z-index: -1;
-      color: rgba(199, 125, 134, .28);
-      content: "✦";
-      pointer-events: none;
-    }
-
-    .page::before { top: 22%; left: max(8%, calc(50% - 330px)); font-size: 17px; }
-    .page::after { top: 35%; right: max(8%, calc(50% - 350px)); font-size: 12px; }
-
-    .intro {
-      width: min(100%, 560px);
-      text-align: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 17px;
-      color: var(--muted);
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before,
-    .eyebrow::after {
-      width: 25px;
-      height: 1px;
-      background: #dfc5c4;
-      content: "";
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--wine-dark);
-      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      font-size: clamp(2.6rem, 9vw, 4.5rem);
-      font-weight: 400;
-      letter-spacing: -.045em;
-      line-height: .98;
-    }
-
-    .intro-note {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      font-size: clamp(1rem, 3vw, 1.2rem);
-      font-style: italic;
-    }
-
-    .scene {
-      position: relative;
-      width: min(100%, 520px);
-      height: clamp(390px, 56vh, 500px);
-      min-height: 390px;
-      margin-top: 14px;
-    }
-
-    .envelope-button {
-      position: absolute;
-      z-index: 2;
-      right: 0;
-      bottom: 28px;
-      left: 0;
-      display: block;
-      width: min(340px, 84vw);
-      height: 218px;
-      margin: auto;
-      padding: 0;
-      overflow: visible;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      animation: arrive .95s cubic-bezier(.2, .8, .25, 1.15) both;
-    }
-
-    .envelope-button:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 9px;
-    }
-
-    .envelope {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      border: 1px solid rgba(70, 25, 39, .16);
-      border-radius: 8px;
-      background: linear-gradient(145deg, #8d4054, var(--wine) 55%, #69283c);
-      box-shadow: 0 23px 43px rgba(95, 42, 54, .2), 0 5px 10px rgba(95, 42, 54, .09);
-    }
-
-    .envelope::before,
-    .envelope::after {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      content: "";
-      pointer-events: none;
-    }
-
-    .envelope::before {
-      background: linear-gradient(32deg, transparent 49.7%, rgba(255, 225, 215, .12) 50%, transparent 50.4%);
-    }
-
-    .envelope::after {
-      background: linear-gradient(148deg, transparent 49.7%, rgba(255, 225, 215, .1) 50%, transparent 50.4%);
-    }
-
-    .flap {
-      position: absolute;
-      z-index: 2;
-      inset: 0 0 auto;
-      height: 65%;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      background: linear-gradient(145deg, #9a4d60, #81374d 80%);
-      transform-origin: center top;
-      transition: transform .62s cubic-bezier(.2, .75, .25, 1), opacity .4s ease;
-    }
-
-    .seal {
-      position: absolute;
-      z-index: 3;
-      top: 47%;
-      left: 50%;
-      display: grid;
-      width: 49px;
-      height: 49px;
-      place-items: center;
-      border: 1px solid rgba(255, 236, 190, .7);
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 27%, #e6c78e, #bf9255 75%);
-      box-shadow: 0 3px 9px rgba(48, 20, 28, .28), inset 0 1px 2px rgba(255, 255, 255, .55);
-      color: #fff6df;
-      font-family: Georgia, serif;
-      font-size: 23px;
-      transform: translate(-50%, -50%);
-      transition: opacity .25s ease, transform .35s ease;
-    }
-
-    .press-cue {
-      position: absolute;
-      z-index: 4;
-      right: 0;
-      bottom: -24px;
-      left: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      color: var(--wine-dark);
-      transition: opacity .25s ease, transform .25s ease;
-    }
-
-    .press-cue strong {
-      display: inline-grid;
-      min-width: 47px;
-      min-height: 35px;
-      place-items: center;
-      border: 1px solid rgba(118, 47, 67, .24);
-      border-radius: 20px;
-      background: rgba(255, 255, 255, .68);
-      font-size: .76rem;
-      letter-spacing: .14em;
-    }
-
-    .press-cue span {
-      color: var(--muted);
-      font-size: .8rem;
-    }
-
-    .invitation {
-      position: absolute;
-      z-index: 3;
-      right: 0;
-      bottom: 70px;
-      left: 0;
-      display: flex;
-      width: min(310px, 78vw);
-      min-height: 300px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: auto;
-      padding: 30px 25px 27px;
-      border: 1px solid rgba(168, 122, 104, .26);
-      border-radius: 5px;
-      background:
-        radial-gradient(ellipse at 50% 0, #fff 0, transparent 75%),
-        #fffdf9;
-      box-shadow: 0 13px 35px rgba(87, 33, 50, .16);
-      text-align: center;
-      transform: translateY(155px) scale(.88);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform .82s cubic-bezier(.16, 1, .3, 1), opacity .35s ease;
-    }
-
-    .invitation[hidden] { display: none; }
-
-    .invitation:focus { outline: 2px solid var(--gold); outline-offset: 5px; }
-
-    .invitation-kicker {
-      margin: 0 0 13px;
-      color: var(--muted);
-      font-size: .64rem;
-      font-weight: 700;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      margin: 0;
-      color: var(--wine);
-      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      font-size: clamp(2rem, 8vw, 2.7rem);
-      font-weight: 400;
-      letter-spacing: .015em;
-    }
-
-    .divider {
-      display: flex;
-      width: 100%;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 17px 0;
-      color: var(--gold);
-      font-size: .85rem;
-    }
-
-    .divider::before,
-    .divider::after {
-      width: 44px;
-      height: 1px;
-      background: #e7d8c3;
-      content: "";
-    }
-
-    .invitation-copy {
-      max-width: 29ch;
-      margin: 0;
-      color: #65454a;
-      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      font-size: clamp(1rem, 3.5vw, 1.14rem);
-      line-height: 1.75;
-    }
-
-    .scene.is-open .invitation {
-      transform: translateY(-30px) scale(1);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .scene.is-open .flap {
-      transform: rotateX(180deg);
-      opacity: .38;
-    }
-
-    .scene.is-open .seal {
-      transform: translate(-50%, -50%) scale(.4) rotate(18deg);
-      opacity: 0;
-    }
-
-    .scene.is-open .press-cue {
-      transform: translateY(5px);
-      opacity: 0;
-    }
-
-    .footnote {
-      margin: -1px 0 0;
-      color: #a98b8c;
-      font-size: .7rem;
-      letter-spacing: .12em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      clip-path: inset(50%);
-    }
-
-    @keyframes arrive {
-      from { transform: translateY(-110vh) rotate(-7deg); opacity: .35; }
-      to { transform: translateY(0) rotate(0); opacity: 1; }
-    }
-
-    @media (max-height: 700px) {
-      .page { padding-top: 32px; }
-      .scene { height: 390px; }
-    }
-
-    @media (max-width: 420px) {
-      .page { padding-right: 15px; padding-left: 15px; }
-      .scene { margin-top: 3px; }
-      .invitation { min-height: 280px; padding: 24px 19px; }
-      .envelope-button { bottom: 24px; height: 198px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Жұлдызға хат</title>
+<meta name="claude:search" content="An animated winter greeting card page in Kazakh. Snow falls over a night sky while an envelope drops from the top; tapping its gold seal opens a glowing invitation letter with sparkles and hearts.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#0b1740;--sky2:#3a2463;--ink:#fff4e6;--gold:#ffd77a;--paper:#fffaf2;--wine:#7d0f2c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(var(--sky),var(--sky2)) fixed;color:var(--ink);font-family:Lora,Georgia,serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;min-height:580px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.moon{position:fixed;top:6%;right:10%;width:56px;height:56px;border-radius:50%;box-shadow:-16px 12px 0 0 var(--gold);filter:drop-shadow(0 0 14px #ffd77a99)}
+h1{font:700 2.5rem Caveat,cursive;margin:0 12px 10px;text-shadow:0 0 18px #ffb3c7;animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 30px var(--gold)}}
+.stage{position:relative;width:min(88vw,360px);height:460px}
+.env{position:absolute;left:0;bottom:30px;width:100%;height:230px;animation:drop 2s cubic-bezier(.3,1.35,.5,1) both,float 3.5s 2s ease-in-out infinite}
+@keyframes drop{from{transform:translateY(-110vh) rotate(-25deg) scale(.5)}to{transform:none}}
+@keyframes float{50%{transform:translateY(-10px) rotate(1.5deg)}}
+.back,.front,.flap{position:absolute;inset:0;border-radius:10px}
+.back{background:#4d0819;box-shadow:0 18px 40px #0007,0 0 40px #ff6f9155}
+.front{background:linear-gradient(160deg,#a81b3c,var(--wine));clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3}
+.flap{background:linear-gradient(#c4294d,#94152f);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s,z-index 0s .4s;z-index:4}
+.card{position:absolute;left:4%;width:92%;bottom:8px;height:210px;background:var(--paper);color:var(--wine);border-radius:12px;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 20px;box-sizing:border-box;border:2px solid var(--gold);outline:6px solid var(--paper);visibility:hidden;transition:transform 1.1s .7s cubic-bezier(.3,1.3,.5,1),height 1.1s .7s,visibility 0s .6s}
+.card h2{font:700 3rem Caveat,cursive;margin:0 0 6px}
+.card p{font-size:1.15rem;line-height:1.7;margin:0;min-height:5.1em}
+.card div{color:#b8860b;letter-spacing:8px}
+.seal{position:absolute;left:50%;top:60%;width:88px;height:88px;margin:-44px;border-radius:50%;border:5px double #7a5612;background:radial-gradient(circle at 35% 30%,#fff0b8,#c4942c);color:#4f3504;font:700 2rem Caveat,cursive;cursor:pointer;z-index:5;animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffd77acc}100%{box-shadow:0 0 0 24px #ffd77a00}}
+.open{animation:none}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .card{visibility:visible;transform:translateY(-200px);height:250px}
+.open .seal{display:none}
+@media (prefers-reduced-motion:reduce){.env,.seal,h1{animation:none}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <header class="intro">
-      <p class="eyebrow">YOU GOT A MAIL!</p>
-      <h1>Жұлдызға</h1>
-      <p class="intro-note">Саған арналған кішкентай тосынсый</p>
-    </header>
-
-    <section class="scene" id="scene" aria-label="Шақырту открыткасы">
-      <article class="invitation" id="invitation" tabindex="-1" aria-labelledby="invitation-title" hidden>
-        <p class="invitation-kicker">арнайы шақырту</p>
-        <h2 id="invitation-title">шақырту</h2>
-        <div class="divider" aria-hidden="true">✦</div>
-        <p class="invitation-copy">сізді 23.12.2026 сағат 22:30 ға Pablo ресторанына шақырамын</p>
-      </article>
-
-      <button class="envelope-button" id="open-invitation" type="button" aria-expanded="false" aria-controls="invitation" aria-label="Шақыртуды ашу үшін басыңыз">
-        <span class="envelope" aria-hidden="true">
-          <span class="flap"></span>
-          <span class="seal">✦</span>
-        </span>
-        <span class="press-cue" aria-hidden="true">
-          <strong>БАС</strong>
-          <span>хат ашу үшін</span>
-        </span>
-      </button>
-    </section>
-
-    <p class="footnote">Жылы ықыласпен · 23 желтоқсан</p>
-    <p class="sr-only" id="announcement" aria-live="polite"></p>
-  </main>
-
-  <script>
-    const scene = document.getElementById("scene");
-    const openButton = document.getElementById("open-invitation");
-    const invitation = document.getElementById("invitation");
-    const announcement = document.getElementById("announcement");
-
-    openButton.addEventListener("click", () => {
-      if (openButton.getAttribute("aria-expanded") === "true") return;
-
-      invitation.hidden = false;
-      scene.classList.add("is-open");
-      openButton.setAttribute("aria-expanded", "true");
-      openButton.setAttribute("aria-label", "Шақырту ашылды");
-      announcement.textContent = "Жұлдызға арналған шақырту ашылды.";
-      invitation.focus({ preventScroll: true });
-    });
-  </script>
+<div class="moon"></div>
+<canvas id="c"></canvas>
+<h1>✨ Жұлдыз, саған хат келді! ✨</h1>
+<div class="stage">
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="card">
+      <h2>Шақырту</h2>
+      <p id="text" aria-live="polite"></p>
+      <div>❄ ♥ ❄</div>
+    </div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <button class="seal" id="btn">Бас</button>
+  </div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let W,H,bits=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+size();addEventListener('resize',size);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const snow=Array.from({length:110},()=>({x:rnd(0,W),y:rnd(0,H),s:rnd(7,22),v:rnd(.5,1.8),p:rnd(0,7)}));
+function frame(){
+  x.clearRect(0,0,W,H);
+  for(const f of snow){
+    f.y+=f.v;f.p+=.02;f.x+=Math.sin(f.p)*.6;
+    if(f.y>H+20){f.y=-20;f.x=rnd(0,W)}
+    x.globalAlpha=f.s/24;x.fillStyle='#fff';x.font=f.s+'px serif';
+    x.fillText(f.s>14?'❄':'•',f.x,f.y);
+  }
+  bits=bits.filter(b=>b.life>0);
+  for(const b of bits){
+    b.x+=b.dx;b.y+=b.dy;b.dy+=.07;b.life-=.008;
+    x.globalAlpha=Math.max(b.life,0);x.fillStyle=b.col;x.font=b.s+'px serif';
+    x.fillText(b.ch,b.x,b.y);
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+function burst(px,py,n){
+  for(let i=0;i<n;i++)bits.push({x:px,y:py,dx:rnd(-5,5),dy:rnd(-7,2),life:1,s:rnd(14,30),
+    ch:['♥','✦','★','❄'][i%4],col:['#ff5c85','#ffd77a','#fff1a8','#bfe6ff'][i%4]});
+}
+document.getElementById('btn').onclick=()=>{
+  document.getElementById('env').classList.add('open');
+  burst(W/2,H*.6,90);
+  const msg='Сізді 23.12.2026 сағат 22:30-да Pablo ресторанына шақырамын';
+  const t=document.getElementById('text');
+  let i=0;
+  setTimeout(function type(){
+    t.textContent=msg.slice(0,++i);
+    if(i<msg.length)setTimeout(type,55);
+    else for(let k=0;k<4;k++)setTimeout(()=>burst(rnd(W*.15,W*.85),rnd(H*.15,H*.5),40),k*600);
+  },1700);
+};
+</script>
 </body>
 </html>
