@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08152b">
-  <meta name="description" content="Информатика бойынша ҰБТ-ға дайындық тесттері. Біліміңді тексеріп, нәтижеңді бірден көр.">
-  <title>ҰБТ дайындық — Информатика бойынша тестер</title>
+  <meta name="description" content="Қазақстан тарихы бойынша ҰБТ-ға дайындық: тараулар мен тақырыптарға бөлінген тесттер.">
+  <title>ҰБТ дайындық — Қазақстан тарихы</title>
   <style>
     :root {
       color-scheme: dark;
@@ -101,6 +101,44 @@
     h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
     .section-hint { margin: 0; color: var(--muted); font-size: 13px; }
     .test-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .chapter-list { display: grid; gap: 14px; }
+    .chapter {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(20, 42, 75, .86), rgba(12, 29, 54, .94));
+    }
+    .chapter summary {
+      display: flex;
+      min-height: 92px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 23px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .chapter summary::-webkit-details-marker { display: none; }
+    .chapter summary::after {
+      width: 10px;
+      height: 10px;
+      flex: 0 0 10px;
+      border-right: 2px solid #a9c2ff;
+      border-bottom: 2px solid #a9c2ff;
+      content: "";
+      transform: rotate(45deg) translateY(-3px);
+      transition: transform .18s ease;
+    }
+    .chapter[open] summary::after { transform: rotate(225deg) translate(-2px, -1px); }
+    .chapter summary:focus-visible { outline: 3px solid var(--blue-light); outline-offset: -4px; }
+    .chapter-title { margin: 0; font-size: 17px; line-height: 1.45; }
+    .chapter-meta { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 16px 16px; }
+    .topic-card { min-height: 206px; padding: 19px; }
+    .topic-card h3 { font-size: 16px; }
+    .legacy-section { margin-top: 35px; border-top: 1px solid rgba(143, 170, 208, .14); padding-top: 24px; }
+    .legacy-section summary { color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 700; }
+    .legacy-section .test-grid { margin-top: 15px; }
     .test-card {
       position: relative;
       display: flex;
@@ -202,6 +240,7 @@
     .answer-option[aria-pressed="true"] .option-letter { color: #07162f; background: #a9c2ff; }
     .question-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 25px; }
     .action-group { display: flex; flex-wrap: wrap; gap: 9px; }
+    .question-actions button:disabled { cursor: not-allowed; opacity: .45; }
     .primary-button { color: #07162f; background: #a9c2ff; }
     .secondary-button { border-color: #304966; color: #d4e0f2; background: transparent; }
     .secondary-button:hover { border-color: #6b88b4; background: rgba(255, 255, 255, .04); }
@@ -280,6 +319,9 @@
       .intro-copy { font-size: 14px; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
       .test-grid { grid-template-columns: 1fr; gap: 12px; }
+      .topic-grid { grid-template-columns: 1fr; padding: 0 11px 11px; }
+      .chapter summary { min-height: 84px; padding: 17px; }
+      .chapter-title { font-size: 15px; }
       .test-card { min-height: 196px; padding: 19px; }
       .question-panel { padding: 18px; }
       .question-nav { gap: 6px; }
@@ -319,6 +361,71 @@
       nn: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/><path d="m6.7 7.1 3.6 3.8m-3.6 6 3.6-3.8m3.4-1.1 3.5-5m-3.5 6 3.5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
     };
     const tests = [
+      {
+        id: "postwar-economy",
+        chapterId: "postwar",
+        title: "§ 1–2. Соғыстан кейінгі жылдардағы әлеуметтік-экономикалық өзгерістер. Пайдалы қазбаларды зерттеу және өнеркәсіптің дамуы",
+        icon: icons.ml,
+        questions: [
+          { text: "Соғыс КСРО-ға қандай ауыр зардап әкелді?", options: ["Ұлттық байлықтың шамамен үштен бірі жойылды", "Өнеркәсіп түгелдей ауылға көшірілді", "Халық саны өзгеріссіз қалды", "Барлық зауыт бірден жабылды"], answer: 0, explanation: "Оқулықта соғыс кезінде ел ұлттық байлығының шамамен үштен бірінен айырылғаны айтылады." },
+          { text: "Соғыстан кейінгі «реконверсия» ұғымы нені білдіреді?", options: ["Бейбіт өнім шығаруға көшу үшін экономиканы қайта құруды", "Барлық кәсіпорынды ауылға көшіруді", "Өнеркәсіпті әскери өндіріске толық бағындыруды", "Ақша реформасын тоқтатуды"], answer: 0, explanation: "Реконверсия — соғыстан кейін экономиканы бейбіт өмірге, азаматтық өнім өндіруге бағыттап қайта құру." },
+          { text: "Соғыстан кейін өнеркәсіпті дамытудың басты міндеті қандай болды?", options: ["Кәсіпорындарды бейбіт өнім өндіруге қайта бейімдеу", "Ауыл шаруашылығын толық тоқтату", "Барлық жұмыс күнін қысқарту", "Шетелден дайын өнім әкелу"], answer: 0, explanation: "Соғысқа қажет өнім шығарған кәсіпорындарды азаматтық өнім өндіруге қайта құрылымдау қажет болды." },
+          { text: "Соғыстан кейінгі бейбіт өмірге көшіру шараларының бірі қайсы?", options: ["Сегіз сағаттық жұмыс күнін қайтару", "Міндетті үстеме жұмысты енгізу", "Жыл сайынғы демалысты жою", "Карточка жүйесін қайта енгізу"], answer: 0, explanation: "Өндірісте сегіз сағаттық жұмыс күні қалпына келтіріліп, міндетті үстеме жұмыс тоқтатылды." },
+          { text: "Соғыстан кейін Мемлекеттік қорғаныс комитетінің орнына қандай орган құрылды?", options: ["Халық комиссарлар кеңесі", "Жоғарғы сот", "Министрлер кабинеті", "Кәсіподақтардың орталық кеңесі"], answer: 0, explanation: "Мемлекеттік қорғаныс комитеті таратылып, оның орнына Халық комиссарлар кеңесі құрылды." },
+          { text: "Қазақстан өнеркәсібін соғыстан кейін қалпына келтіру неге өзге бірқатар республикадан өзгеше болды?", options: ["Өнеркәсіп соғыс кезінде де тоқтаусыз дамыды", "Қазақстанда соғыс кезінде бірде-бір зауыт болмады", "Өндіріс тек шетел көмегімен жүрді", "Өнеркәсіптің барлығы бейбіт уақытта ғана құрылды"], answer: 0, explanation: "Оқулықта Қазақ КСР өнеркәсібі соғыс кезінде тоқтамай, үздіксіз өсе бергені көрсетілген." },
+          { text: "Соғыстан кейін КСРО экономикасын басқарудың қандай сипаты сақталды?", options: ["Әміршіл-әкімшіл басқару", "Толық нарықтық өзін-өзі басқару", "Жергілікті қауымның тәуелсіз басқаруы", "Жеке кәсіпорындар бәсекесі"], answer: 0, explanation: "Экономиканы басқарудың әміршіл-әкімшіл әдісі соғыстан кейін де жалғасты." },
+          { text: "1946–1950 жылдардағы төртінші бесжылдықта қай салаға басымдық берілді?", options: ["Ауыр өнеркәсіпке", "Туризмге", "Жеке саудаға", "Тек тұрғын үй құрылысына"], answer: 0, explanation: "Төртінші бесжылдықта индустрияның негізі саналатын ауыр өнеркәсіпті дамытуға баса назар аударылды." },
+          { text: "1947 жылы алғашқы өнімін берген кәсіпорын қайсы?", options: ["Өскемен қорғасын-мырыш комбинаты", "Алматы мақта-мата комбинаты", "Қостанай автомобиль зауыты", "Атырау кеме жасау зауыты"], answer: 0, explanation: "Оқулықта Өскемен қорғасын-мырыш комбинатының 1947 жылы алғашқы өнім бергені жазылған." },
+          { text: "Соғыстан кейін қай көмір алабында көмір қабатын аршу жұмыстары аяқталды?", options: ["Екібастұзда", "Қарағандыда", "Майкүбіде", "Қаражырада"], answer: 0, explanation: "Екібастұздағы көмір қабатын аршу жұмыстары аяқталды, ал Қарағанды көмір алабындағы өндіру жалғасты." },
+          { text: "Соғыстан кейін қай саладағы мұнай өндіруді арттыруға мүмкіндік туды?", options: ["Ембі алабында", "Балқаш көлінде", "Ертіс аңғарында", "Іле ойпатында"], answer: 0, explanation: "Жаңа кәсіпорындардың іске қосылуы Ембі алабындағы мұнай өндіруді арттыруға мүмкіндік берді." },
+          { text: "Теміртау металлургия зауытында қандай өндірістік жабдық іске қосылды?", options: ["Үш прокат станы мен екі мартен пеші", "Екі домна және бір цемент пеші", "Төрт мұнай айдау қондырғысы", "Үш тоқыма және екі аяқкиім желісі"], answer: 0, explanation: "Оқулық Теміртау зауытында үш прокат станы мен екі мартен пеші іске қосылғанын көрсетеді." },
+          { text: "Қазақстандағы жеңіл өнеркәсіп туралы қай тұжырым дұрыс?", options: ["1950 жылы республикада 65 жеңіл өнеркәсіп орны болды", "1950 жылы жеңіл өнеркәсіп ауыр өнеркәсіптен басым болды", "Республикада жеңіл өнеркәсіп кәсіпорындары болмады", "Барлық жеңіл өнеркәсіп кәсіпорны 1946 жылы жабылды"], answer: 0, explanation: "1950 жылы Қазақстанда 65 жеңіл өнеркәсіп орны болды; олардың көбі революцияға дейін салынған." },
+          { text: "Тері өңдеу зауыттары өнім бере бастаған қалалар тобы қайсы?", options: ["Петропавл, Жамбыл (Тараз), Қызылорда және Павлодар", "Алматы, Семей, Өскемен және Ақтөбе", "Қарағанды, Теміртау, Балқаш және Екібастұз", "Атырау, Ақтау, Орал және Қостанай"], answer: 0, explanation: "Оқулықта тері өңдеу зауыттары Петропавл, Жамбыл (Тараз), Қызылорда және Павлодарда өнім бере бастағаны аталады." },
+          { text: "Қазақстандағы мақта өңдеу өндірісінің одақтық үлесі шамамен қанша болды?", options: ["0,1%", "1,6%", "1,7%", "6,6%"], answer: 0, explanation: "Қазақстандағы мақта өңдеу кәсіпорындары одақтық өнеркәсіп өндірісінің 0,1%-ын ғана құрады." },
+          { text: "1949 жылы Алматыда қандай жаңалық іске қосылды?", options: ["Автоматты телефон желісі", "Метро желісі", "Әуежайдың халықаралық терминалы", "Алғашқы теледидар орталығы"], answer: 0, explanation: "1949 жылдың көктемінде Алматыда автоматты телефон желісі жұмыс істеп, аудан орталықтары оған қосылды." },
+          { text: "1950 жылы қандай теміржол құрылысы аяқталды?", options: ["Мойынты–Шу", "Түрксіб", "Орынбор–Ташкент", "Ақмола–Павлодар"], answer: 0, explanation: "Оқулықта көлік қатынасының дамуы аясында Мойынты–Шу теміржолының 1950 жылы аяқталғаны көрсетілген." },
+          { text: "Төртінші бесжылдықта өнеркәсіп өнімінің өсу қарқыны бойынша Қазақ КСР одақтас республикалар арасында нешінші орын алды?", options: ["Төртінші", "Бірінші", "Екінші", "Оныншы"], answer: 0, explanation: "1946–1950 жылдары өнеркәсіптің жалпы өнім қарқыны бойынша Қазақ КСР төртінші орын алды." },
+          { text: "Соғыстан кейін жұмыс күшінің жетіспеушілігін азайту үшін қандай шара қолға алынды?", options: ["Еңбек мектептері мен училищелерін құру", "Кәсіптік білім беруді тоқтату", "Кәсіпорындарды жабу", "Жұмысшылардың демалысын қысқарту"], answer: 0, explanation: "Жұмысшылардың кәсіби біліктілігін арттыру үшін еңбек мектептері мен училищелер құрыла бастады." },
+          { text: "Соғыстан кейінгі алғашқы бесжылдықта көптеген жұмысшы отбасылары қайда тұрды?", options: ["Барақтар мен жертөлелерде", "Жаңа жеке үйлерде", "Қала сыртындағы санаторийлерде", "Жатақханаларда ғана"], answer: 0, explanation: "Оқулық жұмысшы отбасыларының көпшілігі барақтар мен жертөлелерде тұрғанын, тұрғын үй жағдайы ауыр болғанын айтады." },
+          { text: "Карточка жүйесі қай жылы жойылды?", options: ["1947 жылы", "1945 жылы", "1950 жылы", "1953 жылы"], answer: 0, explanation: "Карточка жүйесі 1947 жылы жойылып, сол жылы ақша реформасы жүргізілді." },
+          { text: "1946–1950 жылдары баға қалай өзгерді?", options: ["Үш рет төмендеді", "Үш есе өсті", "Өзгеріссіз қалды", "Ай сайын екі есе өсті"], answer: 0, explanation: "Оқулықта 1946–1950 жылдары бағаның үш рет төмендегені жазылған." },
+          { text: "Соғыстан кейін кімдерге әлеуметтік көмек көрсетілді?", options: ["Мүгедектерге, қаза болғандардың отбасыларына және жалғызбасты аналарға", "Тек зауыт басшыларына", "Тек қалаға көшіп келгендерге", "Тек шетелдік жұмысшыларға"], answer: 0, explanation: "Әлеуметтік қолдау майданда қаза болғандардың отбасыларына, еңбек мүгедектеріне, қарттарға және көпбалалы не жалғызбасты аналарға берілді." },
+          { text: "Соғыстан кейінгі демографиялық өзгерістердің негізгі себебі қайсы?", options: ["Соғыстағы адам шығыны мен кейінгі көші-қон", "Тек қалалардағы туу көрсеткішінің артуы", "Өнеркәсіп кәсіпорындарының жабылуы", "Ақша реформасының жүргізілуі"], answer: 0, explanation: "Халықтың саны мен құрамы соғыс кезіндегі адам шығынына және соғыстан кейінгі қарқынды көші-қонға байланысты өзгерді." },
+          { text: "1939–1959 жылдары Қазақстан халқының саны шамамен қаншаға жетті?", options: ["9 307 847 адамға", "3 000 000 адамға", "19 307 847 адамға", "6 600 000 адамға"], answer: 0, explanation: "1959 жылғы санақ қорытындысында Қазақстан халқы 9 307 847 адамға жеткені көрсетіледі." },
+          { text: "1939–1959 жылдары Қазақстан халқының саны қалай өзгерді?", options: ["Бір жарым есе өсіп, 9 307 847 адамға жетті", "Екі есе азайып, 3 миллионға түсті", "Өзгермей, 9 миллион шамасында қалды", "Үш есе өсіп, 19 миллионнан асты"], answer: 0, explanation: "Оқулықта 1939–1959 жылдары халық саны бір жарым есе өсіп, 9 307 847 адамға жеткені айтылады." },
+          { text: "1959 жылғы санақ кезінде Қазақстан халқының ішіндегі қазақтардың үлесі шамамен қанша болды?", options: ["30%", "3,1%", "50%", "66%"], answer: 0, explanation: "1939–1959 жылдар кезеңінің соңында қазақтардың халық ішіндегі үлесі небәрі 30% болған." },
+          { text: "1959 жылғы санақ бойынша 9–49 жастағы сауатсыздардың үлесі қанша болды?", options: ["3,1%", "30%", "0,1%", "16%"], answer: 0, explanation: "Санақ Қазақстанда сауаттылық деңгейі өскенін көрсетті: 9–49 жас аралығындағы сауатсыздар 3,1% ғана болған." }
+        ]
+      },
+      {
+        id: "postwar-agriculture",
+        chapterId: "postwar",
+        title: "§ 3. Қазақ КСР ауылшаруашылығының дамуы",
+        icon: icons.excel,
+        questions: [
+          { text: "Соғыстан кейінгі кезеңде ауыл шаруашылығының жағдайы өнеркәсіппен салыстырғанда қандай болды?", options: ["Ауыр жағдайда болды", "Өнеркәсіптен жылдам дамыды", "Соғыстан зардап шеккен жоқ", "Толықтай жеке меншікке өтті"], answer: 0, explanation: "Оқулық соғыс салдары Қазақ КСР аграрлық секторын апатты жағдайға жеткізгенін көрсетеді." },
+          { text: "Соғыс жылдарында ұжымшарлардағы ауыр жұмысты негізінен кімдер атқарды?", options: ["Әйелдер мен балалар", "Тек кәсіби механизаторлар", "Шетелдік жұмысшылар", "Зауыт қызметкерлері"], answer: 0, explanation: "Ұжымшар тұрғындарының саны қысқарып, ауыр жұмыста әйелдер мен балалардың еңбегі басым болды." },
+          { text: "Егістік көлемінің қысқаруы мен агротехникалық дағдылардың аз қолданылуы қандай салдарға әкелді?", options: ["Егін өнімінің төмендеуіне", "Мал басының бірден екі есе өсуіне", "Азық-түлік молшылығына", "Егістік көлемінің ұлғаюына"], answer: 0, explanation: "Егістік азайып, агротехникалық тәсілдер жеткіліксіз қолданылғандықтан, егін өнімі төмендеді." },
+          { text: "1946 жылы Қазақ КСР-нің бірқатар өңірінде қандай табиғи апат орын алды?", options: ["Құрғақшылық пен алапат ашаршылық", "Су тасқыны мен орман өрті", "Жер сілкінісі", "Шегіртке шабуылы ғана"], answer: 0, explanation: "1946 жылы бірқатар ауданда құрғақшылық болып, ол ашаршылыққа ұласты." },
+          { text: "1946 жылғы ашаршылық туралы биліктің ұстанымы қандай болды?", options: ["Жағдайды жасыруға тырысты", "Мәселені ашық жариялап, көмек сұрады", "Егін егуді толығымен тоқтатты", "Барлық астықты елге қайтарды"], answer: 0, explanation: "Оқулық биліктің соғыстан кейінгі алапат ашаршылық жағдайын жасыруға тырысқанын атап өтеді." },
+          { text: "Ашаршылық жағдайында Қазақ КСР астықпен кімдерге көмектесті?", options: ["КСРО-ның социалистік елдердегі одақтастарына", "Тек Батыс Еуропадағы жеке компанияларға", "Тек Қазақстан қалаларына", "АҚШ пен Канадаға"], answer: 0, explanation: "Бидай Болгария, Румыния, Венгрия, Чехословакия және Германияға шығарылып, оларға азық-түлік көмегі берілді." },
+          { text: "Соғыстан кейінгі жылдары ұжымшарларға қандай талап қойылды?", options: ["Мемлекет қоймасына өнім жеткізуді арттыру", "Астық өндіруді толық тоқтату", "Барлық өнімді еркін нарықта сату", "Егістік жерді жеке меншікке өткізу"], answer: 0, explanation: "Мемлекет астық жеткізуді арттыруды талап етті; егін шықпай қалған соң бақылау күшейтілді." },
+          { text: "1946 жылы жалпы мал саны ұжымдастыруға дейінгі деңгейдің қанша бөлігін құрады?", options: ["50%-ын", "10%-ын", "75%-ын", "100%-ын"], answer: 0, explanation: "Ауа райының қолайсыздығы мен шаруашылықтың ауыр жағдайынан мал саны азайып, 1946 жылы бұрынғы деңгейдің 50%-ына ғана жетті." },
+          { text: "1946 жылғы 26 желтоқсандағы КСРО Министрлер Кеңесінің қаулысы нені көздеді?", options: ["Шығыс аудандардағы егістікті кеңейтіп, әсіресе жаздық бидай өсіруді арттыруды", "Барлық ұжымшарды таратуды", "Мал шаруашылығын тоқтатуды", "Астықты шетелден сатып алуды"], answer: 0, explanation: "Қаулы шығыс аудандарда егіс алқаптарын кеңейтуге және дәнді дақылдар, әсіресе жаздық бидай өсіруге бағытталды." },
+          { text: "1940–1950 жылдары ауыл шаруашылығын қаржыландыру қалай өзгерді?", options: ["3,4 есе өсті", "Екі есе азайды", "Өзгеріссіз қалды", "Он есе өсті"], answer: 0, explanation: "Он жылда ауыл шаруашылығына бөлінген қаржы 3,4 есе артты, алайда бұл салымдар тиімді нәтиже бермеді." },
+          { text: "1953 жылы Қазақ КСР-нің одақтық астық өндірісіндегі үлесі шамамен қанша болды?", options: ["6,6%", "30%", "50%", "0,1%"], answer: 0, explanation: "Республика астық жинаудан одақта төртінші орында болғанымен, 1953 жылғы үлесі 6,6% ғана болды." },
+          { text: "1950 жылы ауыл шаруашылығын басқару үшін қандай құрылымдар құру жоспарланды?", options: ["Ірілендірілген ұжымшарлар мен машина-трактор стансалары", "Жеке фермерлік биржалар", "Астық экспорттайтын кооперативтер", "Қалалық кеңестер мен кәсіподақтар"], answer: 0, explanation: "1950 жылы ұжымшарларды ірілендіріп, машина-трактор стансаларын құруды қамтыған реформа жоспарланды." },
+          { text: "Ұжымшарларды ірілендіру мен реформа ауылға қалай әсер етті?", options: ["Кейбір елді мекендер жойылып, шаруалардың жеке жер үлесі азайды", "Әр шаруаның жер үлесі көбейді", "Ұжымшар саны мен салық түгел жойылды", "Ауыл халқының жалақысы бірден артты"], answer: 0, explanation: "Ірілендіру кей ауылдардың жойылуына, жеке жер үлесінің кемуіне және заттай төлемақының қысқаруына әкелді." },
+          { text: "1950 жылғы реформа ауыл шаруашылығының жағдайын жақсартты ма?", options: ["Жоқ, күткен нәтиже бермеді", "Иә, тапшылықты біржола жойды", "Иә, өнімділікті бірден бірнеше есе өсірді", "Жоқ, бірақ барлық ұжымшар таратылды"], answer: 0, explanation: "Оқулық бұл өзгерістер ауыл шаруашылығын жақсартуға көмектеспегенін, азық-түлік тапшылығы қайта туғанын айтады." },
+          { text: "Ұжымшардағы еңбекақы төлеудің бір мәселесі қандай болды?", options: ["Еңбекке сай жалақы төленбеді", "Барлық жұмысшы бірдей жоғары жалақы алды", "Жалақы тек шетел валютасымен төленді", "Еңбек күндері есептелмеді де, салық болмады"], answer: 0, explanation: "Ұжымшарлар жұмысшыларға еңбегіне сай жалақы төлей алмады, сондықтан шаруалар жеке шаруашылықпен айналысуға мәжбүр болды." },
+          { text: "Кезекті реформадан кейін ұжымшар еңбеккерлерінің жалақысы машина-трактор стансасы қызметкерлерімен салыстырғанда қандай болды?", options: ["Төрт есе төмен болды", "Төрт есе жоғары болды", "Бірдей болды", "Екі есе жоғары болды"], answer: 0, explanation: "Оқулықта 1946–1949 жылдары ұжымшар еңбеккерлері жұмысшылардан төрт есе кем жалақы алғаны көрсетілген." },
+          { text: "Ауыл тұрғындарының жеке жер телімдеріндегі өнім өндіруіне қандай жағдай кедергі болды?", options: ["Жер телімдерінің тартып алынуы мен салықтың өсуі", "Салықтың толық жойылуы", "Жеке өнімді еркін экспорттау", "Мемлекеттің тегін техника таратуы"], answer: 0, explanation: "Жеке жер телімдері қысқарып, қосалқы шаруашылық өнімін сатудан түскен табысқа салынатын салық өсті." },
+          { text: "Әрбір шаруа қожалығы жер салығы есебіне мемлекетке не өткізуге міндеттелді?", options: ["Ет, сүт, жұмыртқа, жүн сияқты өнімдерді", "Тек көмір мен темірді", "Тек мақта мен темекіні", "Тек дайын киімдерді"], answer: 0, explanation: "Шаруашылықтар жер телімінің салығы есебінен ет, сүт, жұмыртқа, жүн және басқа өнімдерді өткізуге міндетті болды." },
+          { text: "Ұжымшар еңбеккерлерінің еркіндігіне қатысты соғысқа дейінгі қандай тәртіп сақталды?", options: ["Қоныс аудару мүмкіндігінен айырылды", "Жеке төлқұжат алып, еркін көшті", "Жыл сайынғы ақылы демалыс алды", "Ұжымшардан кез келген уақытта шыға алды"], answer: 0, explanation: "Соғысқа дейінгі шектеулер сақталып, ұжымшар еңбеккерлері қоныс аудару мүмкіндігінен айырылды; жеке құжаттары болмады." },
+          { text: "Соғыстан кейінгі ауыл халқының тұрмыс жағдайын қай сипаттама дұрыс көрсетеді?", options: ["Тұрғын үй, монша және әлеуметтік-мәдени жағдайлар жетіспеді", "Барлық ауылда заманауи тұрғын үй болды", "Шаруаларға зейнетақы мен демалыс толық берілді", "Ауыл тұрмысы қала жағдайынан жоғары болды"], answer: 0, explanation: "Оқулық ауылда тұрғын үй мен монша жетіспегенін, демалыс, зейнетақы және әлеуметтік кепілдіктер болмағанын баяндайды." },
+          { text: "Шаруалардың ауыр тұрмысы ауыл шаруашылығы дағдарысына қалай әсер етті?", options: ["Дағдарыстың қосымша себебіне айналды", "Өнімділікті бірден арттырды", "Астық тапшылығын жойды", "Егістік көлемін ұлғайтты"], answer: 0, explanation: "Ауыр тұрмыс, төмен ақы және жеке шаруашылыққа кедергілер еңбекке ынтаны әлсіретіп, дағдарысты тереңдетті." }
+        ]
+      },
       {
         id: "excel",
         title: "MS Excel-дегі нейрондық желіні жобалау",
@@ -381,12 +488,22 @@
       }
     ];
 
+    for (const test of tests.filter(item => item.chapterId === "postwar")) {
+      const offset = test.id === "postwar-agriculture" ? 1 : 0;
+      test.questions.forEach((question, index) => {
+        const shift = (index * 3 + offset) % question.options.length;
+        question.options = question.options.slice(shift).concat(question.options.slice(0, shift));
+        question.answer = (question.answer - shift + question.options.length) % question.options.length;
+      });
+    }
+
     const app = document.getElementById("app");
     let activeTest = null;
     let currentQuestion = 0;
     let answers = [];
     let lastResult = null;
     let storageWarning = "";
+    let expandedChapter = null;
 
     function focusApp() {
       window.scrollTo(0, 0);
@@ -423,35 +540,51 @@
       activeTest = null;
       lastResult = null;
       const results = loadResults();
+      const historyTests = tests.filter(test => test.chapterId === "postwar");
+      const otherTests = tests.filter(test => !test.chapterId);
+      const renderTestCard = (test, topicCard) => {
+        const result = results[test.id];
+        const progress = result && Number.isInteger(result.score) && Number.isInteger(result.total)
+          ? `<p class="card-meta">Соңғы нәтиже: ${result.score}/${result.total}</p>`
+          : `<p class="card-meta">Оқулықтағы деректер бойынша дайындалған тест</p>`;
+        return `
+          <article class="test-card${topicCard ? " topic-card" : ""}">
+            <div class="card-top">
+              <span class="icon">${test.icon}</span>
+              <span class="test-label">${test.questions.length} сұрақ</span>
+            </div>
+            <h3>${escapeHtml(test.title)}</h3>
+            ${progress}
+            <button class="start-button" type="button" data-start="${test.id}">Тестті бастау ${arrowIcon}</button>
+          </article>`;
+      };
       app.innerHTML = `
         <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow">Сынақ тесттері</p>
-          <h1 id="page-title">Информатика бойынша тестер</h1>
-          <p class="intro-copy">Қош келдіңіз! Тақырыпты таңдап, біліміңізді тексеріңіз. Сұрақтарға жауап беріп, нәтижеңізді бірден көріңіз.</p>
+          <p class="eyebrow">Тараулар бойынша дайындық</p>
+          <h1 id="page-title">Қазақстан тарихы</h1>
+          <p class="intro-copy">Тарауды ашып, керек тақырыпты жеке таңдаңыз. Әр тест соңында нәтижеңізді және қате жауаптардың қысқаша түсіндірмесін көресіз.</p>
         </section>
         <section aria-labelledby="tests-heading">
           <div class="section-heading">
-            <h2 id="tests-heading">Тест тақырыптары</h2>
-            <p class="section-hint">Әр тестте 8 сұрақ бар</p>
+            <h2 id="tests-heading">Тараулар</h2>
+            <p class="section-hint">${historyTests.length} бөлек тақырып</p>
           </div>
-          <div class="test-grid">
-            ${tests.map(test => {
-              const result = results[test.id];
-              const progress = result && Number.isInteger(result.score) && Number.isInteger(result.total)
-                ? `<p class="card-meta">Соңғы нәтиже: ${result.score}/${result.total}</p>`
-                : `<p class="card-meta">Біліміңді байқап көр</p>`;
-              return `
-                <article class="test-card">
-                  <div class="card-top">
-                    <span class="icon">${test.icon}</span>
-                    <span class="test-label">Тест: 1</span>
-                  </div>
-                  <h3>${escapeHtml(test.title)}</h3>
-                  ${progress}
-                  <button class="start-button" type="button" data-start="${test.id}">Тестке өту ${arrowIcon}</button>
-                </article>`;
-            }).join("")}
+          <div class="chapter-list">
+            <details class="chapter" ${expandedChapter === "postwar" ? "open" : ""}>
+              <summary>
+                <div>
+                  <h3 class="chapter-title">I бөлім. Қазақстан соғыстан кейінгі жылдарда (1946–1953 жж.)</h3>
+                  <p class="chapter-meta">${historyTests.length} тақырып · ${historyTests.reduce((sum, test) => sum + test.questions.length, 0)} сұрақ</p>
+                </div>
+              </summary>
+              <div class="topic-grid">${historyTests.map(test => renderTestCard(test, true)).join("")}</div>
+            </details>
           </div>
+          ${otherTests.length ? `
+            <details class="legacy-section">
+              <summary>Басқа пәндер мен тақырыптар</summary>
+              <div class="test-grid">${otherTests.map(test => renderTestCard(test, false)).join("")}</div>
+            </details>` : ""}
           <p class="footer-note">Жауаптарыңыз бен соңғы нәтижелеріңіз осы құрылғының браузерінде сақталады.</p>
         </section>`;
       focusApp();
@@ -464,10 +597,10 @@
       app.innerHTML = `
         <div class="quiz-head">
           <div>
-            <button class="back-button" type="button" data-home>← Тесттерге оралу</button>
+            <button class="back-button" type="button" data-home>← Тақырыптарға оралу</button>
             <h1 class="quiz-title">${escapeHtml(activeTest.title)}</h1>
           </div>
-          <span class="test-label">Тест: 1</span>
+          <span class="test-label">${activeTest.questions.length} сұрақ</span>
         </div>
         <div class="quiz-layout">
           <section class="panel question-panel" aria-labelledby="question-text">
@@ -483,12 +616,11 @@
             </div>
             <div class="question-actions">
               <div class="action-group">
-                <button class="secondary-button" type="button" data-prev ${currentQuestion === 0 ? "disabled" : ""}>← Алдыңғы</button>
+                <button class="secondary-button" type="button" data-prev ${currentQuestion === 0 ? "disabled" : ""}>← Артқа</button>
               </div>
               <div class="action-group">
-                ${currentQuestion < activeTest.questions.length - 1
-                  ? `<button class="primary-button" type="button" data-next>Келесі ${arrowIcon}</button>`
-                  : `<button class="primary-button" type="button" data-finish>Тестті аяқтау</button>`}
+                <button class="primary-button" type="button" data-next ${currentQuestion === activeTest.questions.length - 1 ? "disabled" : ""}>Алға ${arrowIcon}</button>
+                <button class="secondary-button" type="button" data-finish>Аяқтау</button>
               </div>
             </div>
           </section>
@@ -500,7 +632,7 @@
                 <button type="button" data-question="${index}" class="${answers[index] !== null ? "answered " : ""}${index === currentQuestion ? "current" : ""}" ${index === currentQuestion ? 'aria-current="step"' : ""} aria-label="Сұрақ ${index + 1}${answers[index] !== null ? ", жауап берілген" : ""}">${index + 1}</button>`).join("")}
             </nav>
             <p class="answered-count">${answered} сұраққа жауап берілді</p>
-            <p class="quiz-help">Жауапты өзгерту үшін басқа нұсқаны таңдаңыз. Барлық сұрақты аяқтаған соң тестті жіберіңіз.</p>
+            <p class="quiz-help">Кез келген сұраққа тікелей өтіп, жауабыңызды өзгерте аласыз. «Аяқтау» батырмасы нәтижені кез келген уақытта көрсетеді.</p>
           </aside>
         </div>`;
       focusApp();
@@ -535,7 +667,7 @@
             <p class="review-question">${index + 1}. ${escapeHtml(question.text)}</p>
             <p class="review-answer"><strong>Сіздің жауабыңыз:</strong> ${escapeHtml(yourAnswer)}</p>
             ${correct ? "" : `<p class="review-answer"><strong>Дұрыс жауап:</strong> ${escapeHtml(correctAnswer)}</p>`}
-            <p class="review-explanation">${escapeHtml(question.explanation)}</p>
+            <p class="review-explanation"><strong>Оқулық бойынша:</strong> ${escapeHtml(question.explanation)}</p>
           </article>`;
       }).join("");
       app.innerHTML = `
@@ -570,6 +702,11 @@
     }
 
     app.addEventListener("click", event => {
+      const summary = event.target.closest("summary");
+      if (summary && summary.parentElement.classList.contains("chapter")) {
+        expandedChapter = summary.parentElement.open ? null : "postwar";
+        return;
+      }
       const button = event.target.closest("button");
       if (!button || !app.contains(button)) return;
       if (button.dataset.start) startTest(button.dataset.start);
