@@ -136,6 +136,9 @@
     .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 16px 16px; }
     .topic-card { min-height: 206px; padding: 19px; }
     .topic-card h3 { font-size: 16px; }
+    .topic-card.is-planned { cursor: default; }
+    .topic-card.is-planned .start-button { cursor: default; color: #bdcce1; background: #1b3152; }
+    .topic-card.is-planned:hover { transform: none; border-color: var(--line); }
     .legacy-section { margin-top: 35px; border-top: 1px solid rgba(143, 170, 208, .14); padding-top: 24px; }
     .legacy-section summary { color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 700; }
     .legacy-section .test-grid { margin-top: 15px; }
@@ -602,6 +605,42 @@
       const results = loadResults();
       const historyTests = tests.filter(test => test.chapterId === "postwar");
       const otherTests = tests.filter(test => !test.chapterId);
+      const chapters = [
+        {
+          id: "postwar",
+          title: "I бөлім. Қазақстан соғыстан кейінгі жылдарда (1946–1953 жж.)",
+          topics: [
+            { title: "§ 1–2. Соғыстан кейінгі жылдардағы әлеуметтік-экономикалық өзгерістер. Пайдалы қазбаларды зерттеу және өнеркәсіптің дамуы", testId: "postwar-economy" },
+            { title: "§ 3. Қазақ КСР ауылшаруашылығының дамуы", testId: "postwar-agriculture" },
+            { title: "§ 4. Қазақстанда әскери-өнеркәсіп кешенін құру", testId: null },
+            { title: "§ 5. Сталиндік идеологияның Қазақстандағы қоғамдық-саяси өміріне әсері", testId: "stalin-ideology" },
+            { title: "§ 6. Бекмаханов ісі", testId: "bekmakhanov-case" }
+          ]
+        },
+        {
+          id: "thaw",
+          title: "II бөлім. Қазақстан «жылымық» кезеңінде (1953–1964 жж.)",
+          topics: [
+            { title: "§ 7–8. Қазақстан «жылымық» кезеңінде (1953–1964 жж.)", testId: null },
+            { title: "§ 9–10. Қазақстандағы тың және тыңайған жерлерді игеру", testId: null },
+            { title: "§ 11. Тың жерлерді игерудің экономикалық және демографиялық салдары", testId: null },
+            { title: "§ 12–13. Қазақ КСР экономиканың шикізатқа бағытталуы", testId: null },
+            { title: "§ 14. Қазақстандағы әскери-өнеркәсіп кешені, «Байқоңыр»", testId: null }
+          ]
+        },
+        {
+          id: "tokrau",
+          title: "III бөлім. Қазақстан «тоқырау» кезеңінде (1965–1985 жж.)",
+          topics: [
+            { title: "1965–1985 жылдардағы Қазақстанның әлеуметтік-экономикалық дамуы", testId: null },
+            { title: "§ 15–16. 1965–1985 жылдардағы Қазақстандағы өнеркәсіптің дамуы", testId: null },
+            { title: "§ 17–18. 1970–1980 жылдардағы Қазақстан ауылшаруашылығы", testId: null },
+            { title: "§ 19–20. 1965–1985 жылдардағы Қазақстанның қоғамдық-саяси өрісі", testId: null },
+            { title: "§ 21. 1979 жылғы Целиноград оқиғасы", testId: null },
+            { title: "§ 22. «Тұлғалар» тарихы: қазақ зиялылары мен қоғам қайраткерлері", testId: null }
+          ]
+        }
+      ];
       const renderTestCard = (test, topicCard) => {
         const result = results[test.id];
         const progress = result && Number.isInteger(result.score) && Number.isInteger(result.total)
@@ -618,6 +657,36 @@
             <button class="start-button" type="button" data-start="${test.id}">Тестті бастау ${arrowIcon}</button>
           </article>`;
       };
+      const renderPlannedCard = topic => `
+        <article class="test-card topic-card is-planned">
+          <div class="card-top">
+            <span class="icon">${icons.ml}</span>
+            <span class="test-label">Сұрақтар әзірленуде</span>
+          </div>
+          <h3>${escapeHtml(topic.title)}</h3>
+          <p class="card-meta">Материал қосылған кезде тест құрылатын болады</p>
+          <button class="start-button" type="button" disabled>Тест әзірленуде</button>
+        </article>`;
+      const renderChapter = chapter => {
+        const chapterTests = chapter.topics.map(topic => tests.find(test => test.id === topic.testId)).filter(Boolean);
+        const topicCount = chapter.topics.length;
+        const questionCount = chapterTests.reduce((sum, test) => sum + test.questions.length, 0);
+        return `
+          <details class="chapter" data-chapter="${chapter.id}" ${expandedChapter === chapter.id ? "open" : ""}>
+            <summary>
+              <div>
+                <h3 class="chapter-title">${escapeHtml(chapter.title)}</h3>
+                <p class="chapter-meta">${topicCount} тақырып · ${questionCount} дайын сұрақ</p>
+              </div>
+            </summary>
+            <div class="topic-grid">
+              ${chapter.topics.map(topic => {
+                const test = tests.find(item => item.id === topic.testId);
+                return test ? renderTestCard(test, true) : renderPlannedCard(topic);
+              }).join("")}
+            </div>
+          </details>`;
+      };
       app.innerHTML = `
         <section class="intro" aria-labelledby="page-title">
           <p class="eyebrow">Тараулар бойынша дайындық</p>
@@ -627,19 +696,9 @@
         <section aria-labelledby="tests-heading">
           <div class="section-heading">
             <h2 id="tests-heading">Тараулар</h2>
-            <p class="section-hint">${historyTests.length} бөлек тақырып</p>
+            <p class="section-hint">${chapters.length} бөлім · ${chapters.reduce((sum, chapter) => sum + chapter.topics.length, 0)} тақырып</p>
           </div>
-          <div class="chapter-list">
-            <details class="chapter" ${expandedChapter === "postwar" ? "open" : ""}>
-              <summary>
-                <div>
-                  <h3 class="chapter-title">I бөлім. Қазақстан соғыстан кейінгі жылдарда (1946–1953 жж.)</h3>
-                  <p class="chapter-meta">${historyTests.length} тақырып · ${historyTests.reduce((sum, test) => sum + test.questions.length, 0)} сұрақ</p>
-                </div>
-              </summary>
-              <div class="topic-grid">${historyTests.map(test => renderTestCard(test, true)).join("")}</div>
-            </details>
-          </div>
+          <div class="chapter-list">${chapters.map(renderChapter).join("")}</div>
           ${otherTests.length ? `
             <details class="legacy-section">
               <summary>Басқа пәндер мен тақырыптар</summary>
@@ -764,7 +823,7 @@
     app.addEventListener("click", event => {
       const summary = event.target.closest("summary");
       if (summary && summary.parentElement.classList.contains("chapter")) {
-        expandedChapter = summary.parentElement.open ? null : "postwar";
+        expandedChapter = summary.parentElement.open ? null : summary.parentElement.dataset.chapter;
         return;
       }
       const button = event.target.closest("button");
